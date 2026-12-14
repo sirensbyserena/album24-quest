@@ -1,0 +1,3264 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Альбом 24</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <img src="images/lily1.jpg" id="decorTL" class="corner-decor decor-tl" alt="">
+    <img src="images/lily2.jpg" id="decorTR" class="corner-decor decor-tr" alt="">
+    <img src="images/lily3.jpg" id="decorBL" class="corner-decor decor-bl" alt="">
+    <img src="images/lily4.jpg" id="decorBR" class="corner-decor decor-br" alt="">
+
+           <!-- МОРСКОЙ ДЕКОР (4 разных угла), РЫБКА И МЕДУЗЫ -->
+    <img src="images/sea_decor1.jpg" class="sea-decor sea-tl" alt="">
+    <img src="images/sea_decor2.jpg" class="sea-decor sea-br" alt="">
+    <img src="images/sea_decor3.jpg" class="sea-decor sea-bl" alt="">
+    <img src="images/sea_decor4.jpg" class="sea-decor sea-tr" alt="">
+
+    <!-- Большая синяя рыбка-петушок -->
+    <img src="images/fish1.jpg" class="swimming-fish fish-1" alt="">
+
+    <!-- Стайка парящих медуз (fish2) -->
+    <img src="images/fish2.jpg" class="jellyfish jelly-1" alt="">
+    <img src="images/fish2.jpg" class="jellyfish jelly-2" alt="">
+    <img src="images/fish2.jpg" class="jellyfish jelly-3" alt="">
+
+    <!-- Контейнер для пузырьков и стайки пиксельных рыбок -->
+    <div class="lagoon-fx" id="lagoonFx"></div>
+
+           <img src="images/lotus_decor1.jpg" class="lotus-decor lotus-tl" alt="">
+    <img src="images/lotus_decor2.jpg" class="lotus-decor lotus-tr" alt="">
+    <img src="images/zen_stones1.jpg" class="lotus-decor lotus-buddha-bg" alt="">
+    <img src="images/zen_stones2.jpg" class="lotus-decor lotus-br" alt="">
+    <img src="images/lotus_om.jpg" class="lotus-decor lotus-bl" alt="">
+    <img src="images/buddha_hand.jpg" class="lotus-decor lotus-hand" alt="">
+
+
+    <!-- Вертикальные надписи на китайском (Гармония и Спокойствие / Свет и Вдохновение) -->
+    <div class="zen-calligraphy zen-left">心静自然凉<br>花开见佛</div>
+    <div class="zen-calligraphy zen-right">清风徐来<br>水波不兴</div>
+
+    <!-- Контейнер для падающих лепестков лотоса -->
+    <div class="lotus-fx" id="lotusFx"></div>
+
+        <!-- ТЕМА "СЕРЫЙ ВИНИЛ": ГОТИЧЕСКАЯ ЗИМА И СНЕЖИНКИ -->
+    <img src="images/grey_tl.jpg" class="grey-decor grey-tl" alt="">
+    <img src="images/grey_tr.jpg" class="grey-decor grey-tr" alt="">
+    <img src="images/grey_bl.jpg" class="grey-decor grey-bl" alt="">
+    <img src="images/grey_br.jpg" class="grey-decor grey-br" alt="">
+    <img src="images/grey_accent1.jpg" class="grey-decor grey-castle" alt="">
+    <img src="images/grey_accent2.jpg" class="grey-decor grey-key" alt="">
+
+    <!-- Контейнер для падающих снежинок -->
+    <div class="grey-fx" id="greyFx"></div>
+
+        <!-- ТЕМА "КИБЕРПАНК": НЕОНОВЫЕ РАМКИ, ЯПОНСКИЕ НАДПИСИ И VHS-ПОМЕХИ -->
+    <div class="cyber-grid-bg"></div>
+    <div class="cyber-scanlines"></div>
+
+    <!-- Неоновые рамки и японские надписи в стиле vaporwave -->
+    <div class="cyber-box cyber-tl">見える場合</div>
+    <div class="cyber-box cyber-br">記憶の波 // 2040</div>
+    <div class="cyber-tag cyber-tr">REC ● [VHS-98]</div>
+    <div class="cyber-tag cyber-bl">SIGNAL // ACTIVE</div>
+
+    <!-- Вытянутый фрейм с аниме-глазами (если сохранила cyber_eyes.jpg) -->
+    <div class="cyber-eyes-frame">
+        <img src="images/cyber_eyes.jpg" alt="">
+    </div>
+
+        <!-- Окошко 1: Девушка на фоне ночного города (слева) -->
+    <div class="cyber-pic-win cyber-pic-left">
+        <div class="cyber-pic-header">
+            <span>NIGHT_VIEW.IMG</span>
+            <span>_ □ ×</span>
+        </div>
+        <img src="images/cyber_girl.jpg" alt="">
+    </div>
+
+    <!-- Окошко 2: Мерцающий ночной мегаполис (справа) -->
+    <div class="cyber-pic-win cyber-pic-right">
+        <div class="cyber-pic-header">
+            <span>NEO_SHANGHAI.VHS</span>
+            <span>_ □ ×</span>
+        </div>
+        <img src="images/cyber_city.jpg" alt="">
+    </div>
+
+        <!-- Окошко 3: Голограмма сестры в стиле Blade Runner 2049 (справа снизу) -->
+    <div class="cyber-pic-win cyber-pic-sister">
+        <div class="cyber-pic-header">
+            <span>HOLOGRAM_2040.EXE</span>
+            <span>_ □ ×</span>
+        </div>
+        <img src="images/cyber_sister.png" alt="">
+    </div>
+
+        <!-- НАЛОЖЕННЫЕ МИНИ-ОКОШКИ (Эффект открытого рабочего стола) -->
+    <!-- 1. Наслаивается между девушкой и голограммой слева -->
+    <div class="cyber-mini-win cyber-overlap-1">
+        <div class="cyber-pic-header">
+            <span>WAVE_SYNC.SYS</span>
+            <span>×</span>
+        </div>
+        <div class="cyber-mini-body">
+            <div class="cyber-eq">
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="cyber-mini-txt">432 Hz // ACTIVE</div>
+        </div>
+    </div>
+
+    <!-- 2. Наслаивается на нижний угол голограммы слева -->
+    <div class="cyber-mini-win cyber-overlap-2">
+        <div class="cyber-pic-header">
+            <span>ALERT // 2040</span>
+            <span>×</span>
+        </div>
+        <div class="cyber-mini-body">
+            <div class="cyber-mini-txt">CONNECTION: 99.8%</div>
+            <div class="cyber-mini-bar"><div class="cyber-mini-fill"></div></div>
+        </div>
+    </div>
+
+    <!-- 3. Наслаивается между глазами и ночным Шанхаем справа -->
+    <div class="cyber-mini-win cyber-overlap-3">
+        <div class="cyber-pic-header">
+            <span>LOC_DATA.BIN</span>
+            <span>×</span>
+        </div>
+        <div class="cyber-mini-body">
+            <div class="cyber-mini-txt">35.6895° N<br>未来へ // READY</div>
+        </div>
+    </div>
+
+
+
+    <!-- Контейнер для цифровых глитч-помех и бликов -->
+    <div class="cyber-fx" id="cyberFx"></div>
+
+    <div class="progress-container" id="progressContainer"></div>
+
+        <!-- ТЕМА "ЖЁЛТЫЙ ВИНИЛ" (YELLOW): СОЛНЦЕ, БАБОЧКА НА ПЛАСТИНКЕ И ЦВЕТЫ -->
+    <img src="images/yellow_sun.jpg" class="yellow-decor yellow-sun" alt="">
+    <img src="images/yellow_branch.jpg" class="yellow-decor yellow-branch" alt="">
+    <img src="images/yellow_lily.jpg" class="yellow-decor yellow-tl" alt="">
+    <img src="images/yellow_hibiscus.jpg" class="yellow-decor yellow-br" alt="">
+    <img src="images/yellow_paper_flowers.jpg" class="yellow-decor yellow-mid-left" alt="">
+    <img src="images/yellow_plumeria.jpg" class="yellow-decor yellow-mid-right" alt="">
+
+        <!-- ДЕКОР ДЛЯ ИГРЫ "БЫЛО / НЕ БЫЛО" (YELLOW-GAME) -->
+    <img src="images/ygame_lilies_right.jpg" class="ygame-decor ygame-right-strip" alt="">
+    <img src="images/ygame_branch_bl.jpg" class="ygame-decor ygame-bl" alt="">
+    <img src="images/ygame_star.jpg" class="ygame-decor ygame-star" alt="">
+    <img src="images/ygame_swirl_tl.jpg" class="ygame-decor ygame-tl" alt="">
+        <!-- КАРТИНКИ ОБЛАЧКА И ПЛАШЕК НАПРЯМУЮ В BODY (чтобы ушёл белый фон!) -->
+    <img src="images/quiz_cloud.jpg" class="ygame-ui-img ygame-cloud-img" alt="">
+    <img src="images/quiz_btn.jpg" class="ygame-ui-img ygame-btn-img-left" alt="">
+    <img src="images/quiz_btn.jpg" class="ygame-ui-img ygame-btn-img-right" alt="">
+
+
+    <!-- Золотая бабочка, сидящая на правом верхнем крае винила (~65 градусов) -->
+    <img src="images/yellow_butterfly.jpg" class="yellow-butterfly" alt="">
+
+    <!-- Контейнер для парящих золотых солнечных пылинок -->
+    <div class="yellow-fx" id="yellowFx"></div>
+
+        <!-- 3D-цветок WebGL для темы Purple Rain (справа, без чёрного фона) -->
+    <canvas id="purpleLilyCanvas"></canvas>
+
+    <!-- Слой мокрого стекла и стекающих капель дождя на весь экран -->
+    <canvas id="rainGlassCanvas"></canvas>
+
+
+
+    <div class="slides-wrapper">
+
+        <!-- СЛАЙД 1: РОЗОВЫЙ ВИНИЛ -->
+        <div class="slide active" data-theme="pink">
+            <p style="text-transform: uppercase; letter-spacing: 3px; font-size: 10px; font-weight: 600; margin-bottom: 4px;">Limited Edition • 24</p>
+            <h1 style="font-size: 30px; margin-bottom: 6px;">АЛЬБОМ 24</h1>
+            <div class="vinyl-stage" onclick="playVinylOnSlide(this, 'music/jennie.mp3')">
+                <div class="vinyl-disc vinyl-pink"><div class="vinyl-center"></div></div>
+                <div class="tonearm">
+                    <div class="tonearm-base"></div>
+                    <div class="tonearm-rod"></div>
+                    <div class="tonearm-head"></div>
+                </div>
+            </div>
+            <button class="btn" onclick="startFirstSlide()">▶ Поставить иглу</button>
+        </div>
+
+        <!-- СЛАЙД 2: GTA -->
+        <div class="slide" data-theme="gta">
+            <img src="images/pix1.jpg" id="gtaCharImg" class="gta-character-clean" alt="">
+            <div class="gta-loader-box">
+                <div class="gta-status" id="gtaStatusText">Загружаем уровень 24...</div>
+                <div class="gta-bar-bg">
+                    <div class="gta-bar-fill" id="gtaBarFill"></div>
+                </div>
+            </div>
+        </div>
+
+       <!-- СЛАЙД 3: КОНСТРУКТОР ПИКСЕЛЬНОГО ПЕРСОНАЖА -->
+<div class="slide" data-theme="pink" id="avatarCreatorSlide">
+    <div class="creator-card">
+        <div class="creator-tag">ШАГ 01 • ПЕРСОНАЛИЗАЦИЯ</div>
+        <h2 class="creator-title">Создай своего героя ✨</h2>
+        <p class="creator-subtitle">Этот персонаж отправится с тобой в зимнее приключение и полетит в 2040 год!</p>
+
+        <div class="creator-workspace">
+            <!-- Левая часть: живой пиксельный предпросмотр -->
+            <div class="creator-preview-box">
+                <div id="heroPreview" class="hero-float"></div>
+                <div class="creator-preview-hint">Живое превью</div>
+            </div>
+
+                       <!-- Правая часть: детальная настройка пиксельной девушки -->
+            <div class="creator-controls">
+                <div class="control-row">
+                    <span class="control-label">Причёска:</span>
+                    <div class="style-toggle-group">
+                        <button type="button" class="style-btn active" id="hairStyle-long" onclick="setHairStyle('long')">Длинные локоны</button>
+                        <button type="button" class="style-btn" id="hairStyle-bob" onclick="setHairStyle('bob')">Стильное каре</button>
+                    </div>
+                </div>
+                <div class="control-row">
+                    <span class="control-label">Волосы:</span>
+                    <div class="swatch-group" id="swatches-hair"></div>
+                </div>
+                <div class="control-row">
+                    <span class="control-label">Глаза:</span>
+                    <div class="swatch-group" id="swatches-eyes"></div>
+                </div>
+                <div class="control-row">
+                    <span class="control-label">Топ / Верх:</span>
+                    <div class="swatch-group" id="swatches-top"></div>
+                </div>
+                <div class="control-row">
+                    <span class="control-label">Джинсы:</span>
+                    <div class="swatch-group" id="swatches-bottom"></div>
+                </div>
+                <div class="control-row">
+                    <span class="control-label">Кожа:</span>
+                    <div class="swatch-group" id="swatches-skin"></div>
+                </div>
+            </div>
+        <button class="creator-save-btn" onclick="confirmAvatarAndNext()">Готово! Сохранить героя ➔</button>
+    </div>
+</div>
+</div>
+
+
+        <!-- СЛАЙД 4: Лотос -->
+        <div class="slide" data-theme="lotus">
+            <p style="text-transform: uppercase; letter-spacing: 2px; font-size: 11px; font-weight: 600; margin-bottom: 4px;">ТРЕК 01 • Lotus</p>
+            <h1 style="font-size: 28px; margin-bottom: 6px;">Тишина внутри тебя</h1>
+            <div class="vinyl-stage" onclick="playVinylOnSlide(this, 'music/gasoline.mp3')">
+                <div class="vinyl-disc vinyl-lotus">
+                    <img src="images/lotus_vinyl.jpg" class="custom-vinyl-art" alt="">
+                    <div class="vinyl-center"></div></div>
+                <div class="tonearm">
+                    <div class="tonearm-base"></div>
+                    <div class="tonearm-rod"></div>
+                    <div class="tonearm-head"></div>
+                </div>
+            </div>
+        </div>
+
+     <!-- ЗАГАДКА №2: ФИЛОСОФСКИЙ ОПРОСНИК "TAKE CARE OF YOURSELF" (КРЕМ FLOWER KNOWS) -->
+        <div class="slide" data-theme="lotus">
+            <div class="quiz-block" id="selfCareQuiz">
+                <p id="scStepLabel" style="font-size: 11px; letter-spacing: 2px; font-weight: 600;">ПРАКТИКА ОСОЗНАННОСТИ • 1 / 4</p>
+                <h1 id="scQuestionTitle" style="font-size: 28px;">Сделай глубокий вдох...</h1>
+                <p id="scQuestionText">Если прислушаться к себе прямо сейчас, как чувствует себя твоя душа в потоке дней?</p>
+                <div id="scOptionsBox">
+                    <button class="quiz-option" onclick="nextSelfCareStep()">Немного устала и ищет тихую гавань</button>
+                    <button class="quiz-option" onclick="nextSelfCareStep()">Наполнена мыслями, мечтами и творчеством</button>
+                    <button class="quiz-option" onclick="nextSelfCareStep()">Хочет замедлиться и побыть в моменте</button>
+                </div>
+            </div>
+
+            <div class="gift-reveal" id="scGiftReveal">
+                <p style="font-size: 11px; letter-spacing: 2px; font-weight: 600; color: #ad1457; margin-bottom: 6px;">TAKE CARE OF YOURSELF</p>
+                <h1 style="font-size: 28px; margin-bottom: 10px;">Нежность к себе 🌸</h1>
+                <p style="margin-bottom: 0;">В суете мира так важно помнить о тех руках, которые создают музыку и красоту. Пусть каждое прикосновение напоминает тебе о заботе.<br><br>Открой <b>коробочку №2</b>, а затем нажми стрелочку вправо снизу ✨</p>
+            </div>
+        </div>
+
+        <!-- ВИНИЛ №2 (Морской бриз) -->
+        <div class="slide" data-theme="aqua">
+            <p style="text-transform: uppercase; letter-spacing: 2px; font-size: 11px; font-weight: 600; margin-bottom: 4px;">ТРЕК 02 • Below the surface</p>
+            <h1 style="font-size: 28px; margin-bottom: 6px;">Ocean Whisper</h1>
+            <div class="vinyl-stage" onclick="playVinylOnSlide(this, 'music/vangelis.mp3')">
+                <div class="vinyl-disc vinyl-aqua">
+                    <img src="images/lagoon_vinyl.jpg" class="custom-vinyl-art" alt="">
+                    <div class="vinyl-center"></div></div>
+                <div class="tonearm"><div class="tonearm-base"></div><div class="tonearm-rod"></div><div class="tonearm-head"></div></div>
+            </div>
+        </div>
+
+        <!-- ЗАГАДКА №3 -->
+        <!-- ВИКТОРИНА ПОСЛЕ ЛАГУНЫ (ПРОСТЫЕ ЗАКОЛКИ) -->
+        <div class="slide" data-theme="aqua">
+            <div class="quiz-block" id="lagoonQuizBlock">
+                <p id="lqStep" style="font-size: 11px; letter-spacing: 2px; font-weight: 600;">ВИКТОРИНА • ВОПРОС 1 / 4</p>
+                <h1 id="lqTitle" style="font-size: 28px;">Загадка Петербурга</h1>
+                <p id="lqText">Кто из героев Достоевского точно оценил бы твою тонкую душевную организацию и любовь к искусству?</p>
+                <div id="lqOptions">
+                    <button class="quiz-option" onclick="checkLagoonAnswer(this, false)">Скупой процентщик</button>
+                    <button class="quiz-option" onclick="checkLagoonAnswer(this, true)">Князь Мышкин — за искренность и светлую душу</button>
+                    <button class="quiz-option" onclick="checkLagoonAnswer(this, false)">Холодный чиновник без мечты</button>
+                </div>
+            </div>
+
+            <div class="gift-reveal" id="lagoonGiftReveal">
+                <h1 style="font-size: 28px; margin-bottom: 8px;">🎀 Блестяще, 4 из 4!</h1>
+                <p style="margin-bottom: 0;">Ты прошла викторину на 100%! Скорее открывай <b>коробочку №3</b> за милыми деталями образа, а затем листай дальше к серому винилу ✨</p>
+            </div>
+        </div>
+        <!-- ВИНИЛ №3 (Серый) -->
+        <div class="slide" data-theme="grey">
+            <p style="text-transform: uppercase; letter-spacing: 2px; font-size: 11px; font-weight: 600; margin-bottom: 4px;">ТРЕК 03 • Лунный реквием</p>
+            <h1 style="font-size: 28px; margin-bottom: 6px;">Midnight Castle</h1>
+            <div class="vinyl-stage" onclick="playVinylOnSlide(this, 'music/save_a_prayer.m4a')">
+                <div class="vinyl-disc vinyl-grey">
+                    <img src="images/grey_vinyl.jpg" class="custom-vinyl-art" alt="">
+                    <div class="vinyl-center"></div></div>
+                <div class="tonearm"><div class="tonearm-base"></div><div class="tonearm-rod"></div><div class="tonearm-head"></div></div>
+            </div>
+        </div>
+
+       <!-- ЗИМНЯЯ ПИКСЕЛЬНАЯ ИГРА (4 КОМНАТЫ) -->
+<div class="slide" data-theme="grey" id="winterGameSlide">
+    <div class="card game-card">
+        <div class="game-top-bar">
+            <span class="game-room-title" id="gameRoomTitle">1/4 • Заснеженная опушка</span>
+            <span class="game-stats" id="gameStats">💎 0/6 &nbsp;|&nbsp; 🗝️ Нет</span>
+        </div>
+
+        <div class="pixel-viewport">
+            <canvas id="winterCanvas" width="480" height="270"></canvas>
+            <div id="gameMessageOverlay" class="pixel-overlay" style="display: none;">
+                <div class="pixel-dialog">
+                    <h3 id="overlayTitle">Уровень пройден!</h3>
+                    <p id="overlayText">Твой подарок ждёт...</p>
+                    <button class="btn-next" onclick="nextSlide()">Идти дальше ➔</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="game-controls">
+            <div class="ctrl-group">
+                <button class="game-btn" id="btnLeft" aria-label="Влево">◀</button>
+                <button class="game-btn" id="btnRight" aria-label="Вправо">▶</button>
+            </div>
+            <div class="game-hint-text">Стрелки / A D — идти &nbsp;•&nbsp; Пробел / W — прыжок</div>
+            <button class="game-btn jump-btn" id="btnJump" aria-label="Прыжок">▲</button>
+        </div>
+    </div>
+</div>
+
+        <!-- ВИНИЛ №4 (Мятный) -->
+        <div class="slide" data-theme="cyberpunk">
+            <p style="text-transform: uppercase; letter-spacing: 2px; font-size: 11px; font-weight: 600; margin-bottom: 4px;">ТРЕК 04 • Signal from 2040</p>
+            <h1 style="font-size: 28px; margin-bottom: 6px;">Cyber Muse</h1>
+            <div class="vinyl-stage" onclick="playVinylOnSlide(this, 'music/cyberpunk_2077.mp3')">
+                <div class="vinyl-disc vinyl-cyberpunk">
+                     <video src="images/cyber_vinyl.mp4" class="custom-vinyl-video" autoplay loop muted playsinline></video>
+                    <div class="vinyl-center"></div></div>
+                <div class="tonearm"><div class="tonearm-base"></div><div class="tonearm-rod"></div><div class="tonearm-head"></div></div>
+            </div>
+        </div>
+
+        <!-- ПОРТАЛ В 2040 ГОД -->
+<div class="slide" data-theme="cyberpunk" id="cyberPortalSlide">
+    <div class="cyber-fullscreen">
+        <canvas id="cyberCanvas"></canvas>
+        
+        <!-- Слой 1: Входящее пиксельное сообщение -->
+        <div class="cyber-intro-layer" id="cyberIntroLayer">
+            <div class="pixel-msg-box">
+                <div class="pixel-msg-tag">✉ ВХОДЯЩЕЕ СООБЩЕНИЕ // НЕИЗВЕСТНЫЙ ОТПРАВИТЕЛЬ</div>
+                <p class="pixel-msg-text">
+                    Говорят, будущее невозможно увидеть заранее, но некоторые связи сильнее времени.<br><br>
+                    <strong>Хочешь узнать, какими мы стали в 2040 году и что тебя там ждёт?</strong>
+                </p>
+               <button class="pixel-warp-btn" style="position: relative; z-index: 9999; pointer-events: auto;" onclick="if(typeof startTimeWarp === 'function'){ startTimeWarp(); } else { alert('Ошибка в скрипте ниже!'); }">🚀 Отправиться в будущее</button>
+
+            </div>
+        </div>
+
+        <!-- Слой 2: Счётчик лет во время полёта -->
+        <div class="cyber-warp-hud" id="cyberWarpHud" style="display: none;">
+            <div class="warp-status">ГИПЕРПРЫЖОК СКВОЗЬ ВРЕМЯ...</div>
+            <div class="warp-year" id="warpYearCounter">2026</div>
+        </div>
+
+        <!-- Слой 3: Диалог пиксельного персонажа в 2040 году -->
+        <div class="cyber-dialogue-layer" id="cyberDialogueLayer" style="display: none;">
+            <div class="pixel-dialogue-box">
+                <div class="dialogue-speaker">✨ ТЫ ИЗ 2040 ГОДА</div>
+                <p class="dialogue-text" id="cyberDialogueText"></p>
+                <div class="dialogue-actions">
+                    <button class="pixel-warp-btn small" id="cyberNextPhraseBtn" onclick="nextCyberPhrase()">Дальше ▸</button>
+                    <button class="pixel-warp-btn small finish" id="cyberFinishBtn" onclick="startGalaxyCruise()" style="display: none;">🌌 Полететь сквозь галактики</button>
+
+                </div>
+            </div>
+        </div>
+               
+
+        <!-- Слой 4: Интерактивный полёт под музыку -->
+        <div class="cyber-cruise-hud" id="cyberCruiseHud" style="display: none;">
+            <div class="cruise-hint">✨ Двигай мышкой, чтобы управлять полётом • Нажимай на экран для звёздного следа</div>
+            <button class="pixel-warp-btn small cruise-exit-btn" onclick="nextSlide()">Продолжить квест ➔</button>
+        </div>
+
+    </div>
+</div>
+
+
+        <!-- ВИНИЛ №5 (lemon) -->
+        <div class="slide" data-theme="lemonbaby">
+            <p style="text-transform: uppercase; letter-spacing: 2px; font-size: 11px; font-weight: 600; margin-bottom: 4px;">ТРЕК 05 • Golden Hour</p>
+            <h1 style="font-size: 28px; margin-bottom: 6px;">Sun Muse</h1>
+            <div class="vinyl-stage" onclick="playVinylOnSlide(this, 'music/ricchi.mp3')">
+                <div class="vinyl-disc vinyl-lemonbaby">
+                    <img src="images/yellow_mosaic.jpg" class="yellow-vinyl-art" alt="">
+                    <div class="vinyl-center"></div></div>
+                <div class="tonearm"><div class="tonearm-base"></div><div class="tonearm-rod"></div><div class="tonearm-head"></div></div>
+            </div>
+        </div>
+
+       <div class="slide" data-theme="yellow-game" id="neverHaveIEverSlide">
+    <div class="nhie-container">
+        <div class="nhie-progress" id="nhieProgress">ВОПРОС 1 ИЗ 5</div>
+
+        <!-- Текст вопроса поверх облачка -->
+        <div class="nhie-cloud-box">
+            <div class="nhie-question-text" id="nhieQuestionText">Загрузка вопроса...</div>
+        </div>
+
+        <!-- Текст и кликабельные зоны поверх плашек с котиками -->
+        <div class="nhie-buttons">
+            <button class="nhie-btn" onclick="checkNhieAnswer(true)">
+                <span class="nhie-btn-label">БЫЛО! 💛</span>
+            </button>
+
+            <button class="nhie-btn" onclick="checkNhieAnswer(false)">
+                <span class="nhie-btn-label">НЕ БЫЛО! 🙅‍♀️</span>
+            </button>
+        </div>
+
+        <!-- Всплывающая рамка-доказательство с фото и реакцией -->
+        <div class="nhie-proof-modal" id="nhieProofModal">
+            <div class="nhie-polaroid">
+                <div class="nhie-proof-badge" id="nhieProofBadge">АГА, ПОПАЛАСЬ!</div>
+                <div class="nhie-photo-frame">
+                    <img id="nhieProofImg" src="" alt="Доказательство">
+                    <video id="nhieProofVideo" src="" controls playsinline loop style="display: none; width: 100%; height: 100%; object-fit: cover;"></video>
+                </div>
+                <p class="nhie-proof-caption" id="nhieProofCaption">Вот тому доказательство!</p>
+                <button class="nhie-next-btn" id="nhieNextBtn" onclick="nextNhieQuestion()">Дальше ➔</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+       
+
+           <!-- ФИНАЛЬНЫЙ ВИНИЛ №7 (Purple Rain) -->
+    <div class="slide purple-rain-slide" data-theme="purple-rain">
+        <!-- Левая часть: твой винил -->
+        <div class="pr-vinyl-zone">
+            <p style="text-transform: uppercase; letter-spacing: 2px; font-size: 11px; font-weight: 600; margin-bottom: 6px; color: #ce93d8;">Финальный трек • Purple Rain</p>
+            <h1 style="font-size: 28px; margin-bottom: 18px; color: #ffffff;">For the Best Sister!</h1>
+            <div class="vinyl-stage" onclick="playVinylOnSlide(this, 'music/purple_rain.mp3')">
+                <div class="vinyl-disc vinyl-purple"><div class="vinyl-center"></div></div>
+                <img src="images/purple_mosaic.jpg" class="purple-vinyl-art" alt="">
+                <div class="tonearm"><div class="tonearm-base"></div><div class="tonearm-rod"></div><div class="tonearm-head"></div></div>
+            </div>
+        </div>
+
+        <!-- Центрально-правая часть: плавные финальные титры -->
+        <div class="pr-credits-window">
+            <div class="pr-credits-roll">
+                <div class="pr-credits-tag">FINAL TRACK • PURPLE RAIN</div>
+                <h2 class="pr-credits-title">Для самой лучшей сестры ☔💜</h2>
+                <p>Тебе 24, и ты становишься только прекраснее.<br>Спасибо за наш смех до слёз и ночные разговоры.</p>
+                <p>Спасибо, что с тобой можно быть собой.<br>Ты самая добрая, самая настоящая и самая особенная.</p>
+                <p>Пусть в твоей жизни звучит только любимая музыка.<br>Пусть рядом будут те, кто слышит тебя без слов.</p>
+                <p>Пусть сбываются даже самые смелые мечты.<br>Пусть каждый день дарит повод улыбаться.</p>
+                <p>Знай, что бы ни случилось, у тебя всегда есть я.<br>С днём рождения 💜🦋</p>
+                <div class="pr-credits-sign">Я тебя очень люблю 💖</div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="bottom-arrows">
+        <button class="arrow-circle" onclick="prevSlide()" title="Назад">‹</button>
+        <button class="arrow-circle" onclick="nextSlide()" title="Вперёд">›</button>
+    </div>
+
+    <audio id="bgMusic" loop></audio>
+
+    <script>
+        let currentSlide = 0;
+        const slides= document.querySelectorAll('.slide');
+        const progressContainer = document.getElementById('progressContainer');
+        const music = document.getElementById('bgMusic');
+        let currentTrackSrc = '';
+
+        slides.forEach(() => {
+            const bar = document.createElement('div');
+            bar.classList.add('progress-bar');
+            progressContainer.appendChild(bar);
+        });
+        document.querySelectorAll('.progress-bar')[0].classList.add('active');
+
+        function updateSlides() {
+            slides.forEach((slide, idx) => slide.classList.toggle('active', idx === currentSlide));
+            document.querySelectorAll('.progress-bar').forEach((bar, idx) => {
+                bar.classList.toggle('active', idx <= currentSlide);
+            });
+
+            const theme = slides[currentSlide].getAttribute('data-theme');
+            document.body.className = '';
+            if (theme === 'gta') document.body.classList.add('theme-gta');
+            if (theme === 'aqua') document.body.classList.add('theme-aqua');
+            if (theme && theme !== 'pink') document.body.classList.add('theme-' + theme);
+        }
+
+        function nextSlide() {
+            if (currentSlide < slides.length - 1) { currentSlide++; updateSlides(); }
+        }
+        function prevSlide() {
+            if (currentSlide > 0) { currentSlide--; updateSlides(); }
+        }
+
+        function playVinylOnSlide(stageElement, audioSrc) {
+            const disc = stageElement.querySelector('.vinyl-disc');
+            const arm = stageElement.querySelector('.tonearm');
+
+            if (currentTrackSrc === audioSrc && !music.paused) {
+                music.pause();
+                disc.classList.remove('playing');
+                arm.classList.remove('active');
+                return;
+            }
+
+            document.querySelectorAll('.vinyl-disc').forEach(d => d.classList.remove('playing'));
+            document.querySelectorAll('.tonearm').forEach(a => a.classList.remove('active'));
+
+            arm.classList.add('active');
+            setTimeout(() => {
+                music.src = audioSrc;
+                music.play().catch(() => {});
+                currentTrackSrc = audioSrc;
+                disc.classList.add('playing');
+            }, 400);
+        }
+
+        function startFirstSlide() {
+            const firstStage = slides[0].querySelector('.vinyl-stage');
+            playVinylOnSlide(firstStage, 'music/jennie.mp3');
+            setTimeout(() => nextSlide(), 2200);
+        }
+
+        function solveQuiz(btn, isCorrect) {
+            const slide = btn.closest('.slide');
+            if (isCorrect) {
+                slide.querySelector('.quiz-block').style.display = 'none';
+                slide.querySelector('.gift-reveal').style.display = 'block';
+            } else {
+                btn.style.background = '#ffe3e3';
+                btn.style.borderColor = '#ff6b6b';
+                btn.innerText = 'Попробуй ещё раз 🌸';
+            }
+        }
+
+        const gtaPhotos = ['images/pix1.jpg', 'images/pix2.jpg', 'images/pix3.jpg', 'images/pix4.jpg', 'images/sister.jpg'];
+        const gtaPhrases = [
+            'Загружаем уровень 24...',
+            'Настраиваем гитарные струны...',
+            'Подключаем интуицию INFP...',
+            'Добавляем эстетику искусства...',
+            'Готово! С Днём Рождения ✨'
+        ];
+        let gtaIndex = 0;
+        setInterval(() => {
+            const charImg = document.getElementById('gtaCharImg');
+            const statusTxt = document.getElementById('gtaStatusText');
+            const barFill = document.getElementById('gtaBarFill');
+            if (charImg && slides[currentSlide].contains(charImg)) {
+                gtaIndex = (gtaIndex + 1) % gtaPhotos.length;
+                charImg.src = gtaPhotos[gtaIndex];
+                if (statusTxt) statusTxt.innerText = gtaPhrases[gtaIndex];
+                if (barFill) barFill.style.width = ((gtaIndex + 1) * 20) + '%';
+            }
+        }, 2500);
+
+        // Пошаговый опросник "Take care of yourself" (4 вопроса)
+        const selfCareSteps = [
+            {
+                step: "ПРАКТИКА ОСОЗНАННОСТИ • 2 / 4",
+                title: "Твоё внутреннее равновесие",
+                text: "В восточной философии говорят: нельзя налить из пустого кувшина. Что сейчас быстрее всего восстанавливает твой ресурс?",
+                options: [
+                    "Любимая музыка и тишина наедине с собой",
+                    "Красивые ритуалы и эстетика вокруг",
+                    "Тёплые разговоры с близкими по духу"
+                ]
+            },
+            {
+                step: "ПРАКТИКА ОСОЗНАННОСТИ • 3 / 4",
+                title: "Искусство замедляться",
+                text: "Как часто ты позволяешь себе просто выдохнуть и поблагодарить себя за то, какая ты глубокая и чуткая?",
+                options: [
+                    "Стараюсь, но часто бегу дальше",
+                    "Именно сегодня хочу начать делать это чаще",
+                    "Учусь ловить гармонию в каждом дне"
+                ]
+            },
+            {
+                step: "ПРАКТИКА ОСОЗНАННОСТИ • 4 / 4",
+                title: "Главное послание этого трека",
+                text: "Выбери намерение, которое ты заберёшь с собой в свои 24 года:",
+                options: [
+                    "Беречь свою энергию и нежность к себе",
+                    "Окружать себя красотой и мягкостью",
+                    "Помнить: Take care of yourself всегда"
+                ]
+            }
+        ];
+        let currentScIndex = 0;
+
+        function nextSelfCareStep() {
+            if (currentScIndex < selfCareSteps.length) {
+                const data = selfCareSteps[currentScIndex];
+                document.getElementById('scStepLabel').innerText = data.step;
+                document.getElementById('scQuestionTitle').innerText = data.title;
+                document.getElementById('scQuestionText').innerText = data.text;
+                
+                const box = document.getElementById('scOptionsBox');
+                box.innerHTML = '';
+                data.options.forEach(optText => {
+                    const btn = document.createElement('button');
+                    btn.className = 'quiz-option';
+                    btn.innerText = optText;
+                    btn.onclick = nextSelfCareStep;
+                    box.appendChild(btn);
+                });
+                currentScIndex++;
+            } else {
+                // После 4-го вопроса показываем финальное послание "Take care of yourself"
+                document.getElementById('selfCareQuiz').style.display = 'none';
+                document.getElementById('scGiftReveal').style.display = 'block';
+            }
+        }
+
+        // Викторина после Лагуны (4 вопроса с проверкой)
+        const lagoonQuestions = [
+            {
+                step: "ВИКТОРИНА • ВОПРОС 2 / 4",
+                title: "Суперсила INFP",
+                text: "Какая главная черта делает тебя настоящим творцом и вдохновителем?",
+                options: [
+                    { text: "Умение видеть магию и глубину в самых простых вещах", correct: true },
+                    { text: "Любовь к скучным таблицам и графикам", correct: false },
+                    { text: "Привычка всё делать строго по инструкции", correct: false }
+                ]
+            },
+            {
+                step: "ВИКТОРИНА • ВОПРОС 3 / 4",
+                title: "Ритм сердца",
+                text: "Что происходит, когда в твоей голове рождается новая мелодия?",
+                options: [
+                    { text: "Ты сразу выключаешь звук и идёшь спать", correct: false },
+                    { text: "Весь мир вокруг превращается в саундтрек", correct: true },
+                    { text: "Ты забываешь, как выглядит гитара", correct: false }
+                ]
+            },
+            {
+                step: "ВИКТОРИНА • ВОПРОС 4 / 4",
+                title: "Секрет идеального образа",
+                text: "Что превращает обычный день в кадр из эстетичного фильма?",
+                options: [
+                    { text: "Правильное настроение и милые детали в волосах", correct: true },
+                    { text: "Будильник в 5 утра в воскресенье", correct: false },
+                    { text: "Потерянный в сумке медиатор", correct: false }
+                ]
+            }
+        ];
+        let currentLqIndex = 0;
+
+        function checkLagoonAnswer(btn, isCorrect) {
+            if (!isCorrect) {
+                btn.style.background = '#ffe3e3';
+                btn.style.borderColor = '#ff6b6b';
+                btn.innerText = 'Не-а, попробуй ещё раз 🌸';
+                return;
+            }
+
+            // Подсвечиваем правильный ответ зелёным
+            btn.style.background = '#d4edda';
+            btn.style.borderColor = '#28a745';
+
+            setTimeout(() => {
+                if (currentLqIndex < lagoonQuestions.length) {
+                    const q = lagoonQuestions[currentLqIndex];
+                    document.getElementById('lqStep').innerText = q.step;
+                    document.getElementById('lqTitle').innerText = q.title;
+                    document.getElementById('lqText').innerText = q.text;
+
+                    const box = document.getElementById('lqOptions');
+                    box.innerHTML = '';
+                    q.options.forEach(opt => {
+                        const b = document.createElement('button');
+                        b.className = 'quiz-option';
+                        b.innerText = opt.text;
+                        b.onclick = () => checkLagoonAnswer(b, opt.correct);
+                        box.appendChild(b);
+                    });
+                    currentLqIndex++;
+                } else {
+                    document.getElementById('lagoonQuizBlock').style.display = 'none';
+                    document.getElementById('lagoonGiftReveal').style.display = 'block';
+                }
+            }, 500);
+        }
+
+         // === ПИКСЕЛЬНАЯ ЗИМНЯЯ ИГРА: ЕДИНЫЙ ПУТЬ С КАМЕРОЙ И ДВОЙНЫМ ПРЫЖКОМ ===
+(function initWinterPixelGame() {
+    const canvas = document.getElementById('winterCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    ctx.imageSmoothingEnabled = false;
+
+    const W = 480;
+    const H = 270;
+    const WORLD_W = 2850;
+
+    window.playerLook = window.playerLook || {
+        hair: '#ff7eb6',
+        hat: '#5f4b8b',
+        outfit: '#3b5998',
+        skin: '#ffe0bd',
+        wings: '#a8f0ff'
+    };
+
+    const snowflakes = [];
+    for (let i = 0; i < 70; i++) {
+        snowflakes.push({
+            x: Math.random() * W,
+            y: Math.random() * H,
+            s: Math.random() < 0.35 ? 2 : 1,
+            vy: 0.3 + Math.random() * 0.45,
+            vx: -0.25 + Math.random() * 0.35
+        });
+    }
+
+    const particles = [];
+    function spawnParticles(x, y, color, count) {
+        for (let i = 0; i < count; i++) {
+            particles.push({
+                x: x,
+                y: y,
+                vx: (Math.random() - 0.5) * 2.4,
+                vy: (Math.random() - 0.8) * 2.2,
+                life: 18 + Math.random() * 12,
+                color: color
+            });
+        }
+    }
+
+    // Единый длинный маршрут (x от 0 до 2850)
+    const platforms = [
+        // 1. Заснеженная опушка (0 - 650)
+        { x: 0, y: 222, w: 230, h: 48, snow: true },
+        { x: 135, y: 175, w: 70, h: 12, snow: true },
+        { x: 265, y: 204, w: 110, h: 66, snow: true },
+        { x: 405, y: 178, w: 95, h: 92, snow: true },
+        { x: 325, y: 136, w: 68, h: 12, snow: true },
+        { x: 530, y: 196, w: 140, h: 74, snow: true },
+
+        // 2. Ледяной каньон и рычаг моста (670 - 1350)
+        { x: 700, y: 185, w: 125, h: 85, snow: true },
+        { x: 725, y: 132, w: 72, h: 12, snow: true },
+        // Здесь с x=825 до x=1015 появится ледяной мост после рычага!
+        { x: 1015, y: 185, w: 170, h: 85, snow: true },
+        { x: 1060, y: 138, w: 75, h: 12, snow: true },
+        { x: 1215, y: 165, w: 135, h: 105, snow: true },
+
+        // 3. Зал водопадов и подъём за ключом (1350 - 2150)
+        { x: 1385, y: 195, w: 120, h: 75, snow: true },
+        { x: 1535, y: 168, w: 80, h: 12, snow: true },
+        { x: 1645, y: 138, w: 80, h: 12, snow: true },
+        { x: 1545, y: 98, w: 75, h: 12, snow: true }, // Уступ с ключом
+        { x: 1760, y: 182, w: 160, h: 88, snow: true },
+        { x: 1955, y: 160, w: 145, h: 110, snow: true },
+
+        // 4. Финальная аллея и Святилище Двери (2100 - 2850)
+        { x: 2135, y: 184, w: 150, h: 86, snow: true },
+        { x: 2180, y: 135, w: 65, h: 12, snow: true },
+        { x: 2320, y: 172, w: 530, h: 98, snow: true },
+        { x: 2440, y: 126, w: 70, h: 12, snow: true }
+    ];
+
+    const bridge = { x: 825, y: 185, w: 190, h: 10 };
+    const lever = { x: 755, y: 118, active: false };
+
+    const checkpoints = [
+        { x: 60, y: 222, lit: true },
+        { x: 615, y: 196, lit: false },
+        { x: 1140, y: 185, lit: false },
+        { x: 1840, y: 182, lit: false },
+        { x: 2365, y: 172, lit: false }
+    ];
+    let respawnPoint = { x: 55, y: 195 };
+
+    const trees = [
+        { x: 95, y: 222, scale: 1.15, color: '#6b4c8c' },
+        { x: 185, y: 222, scale: 0.85, color: '#3b4d7a' },
+        { x: 455, y: 178, scale: 1.05, color: '#58427c' },
+        { x: 580, y: 196, scale: 0.9, color: '#473c73' },
+        { x: 1095, y: 185, scale: 1.1, color: '#6b4c8c' },
+        { x: 1280, y: 165, scale: 0.95, color: '#3b4d7a' },
+        { x: 1810, y: 182, scale: 1.15, color: '#58427c' },
+        { x: 2020, y: 160, scale: 0.9, color: '#6b4c8c' },
+        { x: 2210, y: 184, scale: 1.0, color: '#3b4d7a' },
+        { x: 2540, y: 172, scale: 1.2, color: '#6b4c8c' }
+    ];
+
+    const waterfalls = [
+        { x: 890, y: 0, w: 22, h: 270 },
+        { x: 1455, y: 0, w: 26, h: 270 },
+        { x: 1690, y: 0, w: 20, h: 270 }
+    ];
+
+    // Декоративные кристаллы и колонны (как на 2 и 4 референсах)
+    const decorCrystals = [
+        { x: 155, y: 222 }, { x: 475, y: 178 }, { x: 1160, y: 185 },
+        { x: 1890, y: 182 }, { x: 2410, y: 172 }, { x: 2650, y: 172 }
+    ];
+    const pillars = [
+        { x: 1030, y: 120, h: 65 },
+        { x: 1775, y: 115, h: 67 },
+        { x: 2680, y: 95, h: 77 },
+        { x: 2790, y: 95, h: 77 }
+    ];
+
+    // 8 кристаллов по всему пути
+    const gems = [
+        { x: 168, y: 156, taken: false },
+        { x: 356, y: 116, taken: false },
+        { x: 758, y: 165, taken: false },
+        { x: 1095, y: 118, taken: false },
+        { x: 1575, y: 148, taken: false },
+        { x: 1995, y: 140, taken: false },
+        { x: 2210, y: 115, taken: false },
+        { x: 2472, y: 106, taken: false }
+    ];
+
+    const keyItem = { x: 1580, y: 78, taken: false };
+    const door = { x: 2720, y: 118, w: 36, h: 54, open: false, hint: false };
+
+    let totalGems = 0;
+    let hasKey = false;
+    let gameWon = false;
+    let cameraX = 0;
+
+    // Отзывчивая, лёгкая физика + двойной прыжок!
+    const player = {
+        x: 55,
+        y: 195,
+        w: 14,
+        h: 20,
+        vx: 0,
+        vy: 0,
+        speed: 2.15,
+        jumpForce: -5.1,
+        gravity: 0.20,
+        onGround: false,
+        jumpsLeft: 2,
+        coyoteTimer: 0,
+        facing: 1,
+        animTimer: 0
+    };
+
+    const keys = { left: false, right: false, jump: false };
+
+    function getZoneName() {
+        if (player.x < 680) return "Этап 1 • Заснеженная опушка";
+        if (player.x < 1360) return "Этап 2 • Ледяной каньон и мост";
+        if (player.x < 2120) return "Этап 3 • Долина водопадов";
+        return "Этап 4 • Святилище рун";
+    }
+
+    function updateHUD() {
+        const titleEl = document.getElementById('gameRoomTitle');
+        const statsEl = document.getElementById('gameStats');
+        const pct = Math.min(100, Math.round((player.x / 2720) * 100));
+        if (titleEl) {
+            titleEl.textContent = getZoneName() + ' (' + pct + '%)';
+        }
+        if (statsEl) {
+            const keyText = hasKey ? 'Есть!' : 'Нет';
+            statsEl.innerHTML = '💎 ' + totalGems + '/' + gems.length + ' &nbsp;|&nbsp; 🗝️ ' + keyText;
+        }
+    }
+
+    function performJump() {
+        if (player.coyoteTimer > 0 || player.jumpsLeft > 0) {
+            const isDouble = player.coyoteTimer <= 0;
+            player.vy = isDouble ? player.jumpForce * 0.92 : player.jumpForce;
+            player.onGround = false;
+            player.coyoteTimer = 0;
+            if (isDouble) {
+                player.jumpsLeft = 0;
+                spawnParticles(player.x + 7, player.y + 18, '#8be9fd', 10);
+            } else {
+                player.jumpsLeft = 1;
+                spawnParticles(player.x + 7, player.y + 20, '#ffffff', 5);
+            }
+        }
+    }
+
+    window.addEventListener('keydown', function(e) {
+        if (e.code === 'ArrowLeft' || e.code === 'KeyA') keys.left = true;
+        if (e.code === 'ArrowRight' || e.code === 'KeyD') keys.right = true;
+        if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') {
+            if (!keys.jump) performJump();
+            keys.jump = true;
+        }
+    });
+
+    window.addEventListener('keyup', function(e) {
+        if (e.code === 'ArrowLeft' || e.code === 'KeyA') keys.left = false;
+        if (e.code === 'ArrowRight' || e.code === 'KeyD') keys.right = false;
+        if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') {
+            keys.jump = false;
+            if (player.vy < -2.2) player.vy *= 0.65;
+        }
+    });
+
+    function bindBtn(id, prop, isJump) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const down = function(e) {
+            e.preventDefault();
+            if (isJump && !keys.jump) performJump();
+            keys[prop] = true;
+        };
+        const up = function(e) {
+            e.preventDefault();
+            keys[prop] = false;
+            if (isJump && player.vy < -2.2) player.vy *= 0.65;
+        };
+        el.addEventListener('mousedown', down);
+        el.addEventListener('mouseup', up);
+        el.addEventListener('mouseleave', up);
+        el.addEventListener('touchstart', down, { passive: false });
+        el.addEventListener('touchend', up, { passive: false });
+    }
+    bindBtn('btnLeft', 'left', false);
+    bindBtn('btnRight', 'right', false);
+    bindBtn('btnJump', 'jump', true);
+
+    function rectIntersect(a, b) {
+        return a.x < b.x + b.w &&
+               a.x + a.w > b.x &&
+               a.y < b.y + b.h &&
+               a.y + a.h > b.y;
+    }
+
+    function update() {
+        if (gameWon) return;
+
+        let targetVx = 0;
+        if (keys.left) {
+            targetVx = -player.speed;
+            player.facing = -1;
+        }
+        if (keys.right) {
+            targetVx = player.speed;
+            player.facing = 1;
+        }
+        player.vx += (targetVx - player.vx) * 0.3;
+        if (Math.abs(player.vx) < 0.05) player.vx = 0;
+
+        player.x += player.vx;
+        if (Math.abs(player.vx) > 0.2) {
+            player.animTimer += 0.16;
+        } else {
+            player.animTimer = 0;
+        }
+
+        if (player.x < 0) player.x = 0;
+        if (player.x + player.w > WORLD_W) player.x = WORLD_W - player.w;
+
+        const solids = platforms.slice();
+        if (lever.active) {
+            solids.push(bridge);
+        }
+
+        for (let i = 0; i < solids.length; i++) {
+            const p = solids[i];
+            if (rectIntersect(player, p)) {
+                if (player.vx > 0) player.x = p.x - player.w;
+                else if (player.vx < 0) player.x = p.x + p.w;
+            }
+        }
+
+        player.vy += player.gravity;
+        if (player.vy > 5.5) player.vy = 5.5;
+        player.y += player.vy;
+        player.onGround = false;
+
+        for (let i = 0; i < solids.length; i++) {
+            const p = solids[i];
+            if (rectIntersect(player, p)) {
+                if (player.vy > 0) {
+                    player.y = p.y - player.h;
+player.vy = 0;
+player.onGround = true;
+player.jumpsLeft = 2;
+} else if (player.vy < 0) {
+player.y = p.y + p.h;
+player.vy = 0;
+}
+}
+}
+if (player.onGround) {
+player.coyoteTimer = 8;
+} else if (player.coyoteTimer > 0) {
+player.coyoteTimer--;
+}
+// Падение в пропасть — мягкий возврат к последнему зажжённому фонарику
+if (player.y > H + 15) {
+player.x = respawnPoint.x;
+player.y = respawnPoint.y - 24;
+player.vx = 0;
+player.vy = 0;
+player.jumpsLeft = 2;
+spawnParticles(player.x + 7, player.y + 10, '#8be9fd', 12);
+}
+// Активация фонариков-чекпоинтов
+for (let i = 0; i < checkpoints.length; i++) {
+const cp = checkpoints[i];
+if (!cp.lit && Math.abs(player.x - cp.x) < 18 && Math.abs(player.y - (cp.y - 20)) < 25) {
+cp.lit = true;
+respawnPoint = { x: cp.x, y: cp.y };
+spawnParticles(cp.x, cp.y - 16, '#ffd700', 12);
+}
+}
+// Сбор кристаллов
+for (let i = 0; i < gems.length; i++) {
+const g = gems[i];
+if (!g.taken && rectIntersect(player, { x: g.x - 7, y: g.y - 7, w: 14, h: 14 })) {
+g.taken = true;
+totalGems++;
+spawnParticles(g.x, g.y, '#00f2fe', 10);
+}
+}
+// Рычаг
+if (!lever.active && rectIntersect(player, { x: lever.x - 8, y: lever.y - 8, w: 18, h: 18 })) {
+lever.active = true;
+spawnParticles(lever.x, lever.y, '#4ade80', 14);
+}
+// Ключ
+if (!keyItem.taken && rectIntersect(player, { x: keyItem.x - 8, y: keyItem.y - 8, w: 16, h: 16 })) {
+keyItem.taken = true;
+hasKey = true;
+spawnParticles(keyItem.x, keyItem.y, '#ffd700', 16);
+}
+// Дверь
+if (rectIntersect(player, door)) {
+const overlay = document.getElementById('gameMessageOverlay');
+const oTitle = document.getElementById('overlayTitle');
+const oText = document.getElementById('overlayText');
+if (hasKey && totalGems >= gems.length) {
+door.open = true;
+gameWon = true;
+if (overlay) {
+oTitle.textContent = "✨ Руническая дверь открыта!";
+oText.textContent = "Ты прошла весь зимний путь, собрала все 8 кристаллов и ключ! Твой первый подарок ждёт тебя в заветном месте!";
+overlay.style.display = 'flex';
+}
+} else {
+door.hint = true;
+}
+} else {
+door.hint = false;
+}
+// Плавное следование камеры за персонажем
+const targetCamX = player.x - W * 0.36;
+cameraX += (targetCamX - cameraX) * 0.12;
+if (cameraX < 0) cameraX = 0;
+if (cameraX > WORLD_W - W) cameraX = WORLD_W - W;
+updateHUD();
+// Частицы и снег
+for (let i = particles.length - 1; i >= 0; i--) {
+const pt = particles[i];
+pt.x += pt.vx;
+pt.y += pt.vy;
+pt.life--;
+if (pt.life <= 0) particles.splice(i, 1);
+}
+for (let i = 0; i < snowflakes.length; i++) {
+const s = snowflakes[i];
+s.x += s.vx;
+s.y += s.vy;
+if (s.y > H) {
+s.y = -2;
+s.x = Math.random() * W;
+}
+if (s.x < 0) s.x = W;
+if (s.x > W) s.x = 0;
+}
+}
+       // Вспомогательная функция для отрисовки пиксельных матриц
+    function drawSpriteMatrix(matrix, palette, x, y, scale, flipX) {
+        for (let r = 0; r < matrix.length; r++) {
+            const row = matrix[r];
+            for (let c = 0; c < row.length; c++) {
+                const ch = row[c];
+                if (ch === '.' || !palette[ch]) continue;
+                ctx.fillStyle = palette[ch];
+                const drawC = flipX ? (row.length - 1 - c) : c;
+                ctx.fillRect(Math.round(x + drawC * scale), Math.round(y + r * scale), scale, scale);
+            }
+        }
+    }
+
+    // Детальный пиксельный спрайт героини (14x18 пикселей)
+    const heroSprite = [
+        ".....HHHH.....",
+        "....HHHHHH....",
+        "...WWWWWWWW...",
+        "...RRRRRRRR...",
+        "..RRRRRRRRRR..",
+        "..RRSSSSSSRR..",
+        "..RRSSESESRR..",
+        "..RRSSSSSSRR..",
+        "...RRRRRRRR...",
+        "..CCOOOOOOCC..",
+        ".CCCOOOOOOCCC.",
+        ".CC.OOOOOO.CC.",
+        "....OOOOOO....",
+        "....OOOOOO....",
+        ".....LL..LL...",
+        ".....LL..LL..."
+    ];
+
+    // Детальный пиксельный спрайт заснеженной ёлки (19x24)
+    const pineSprite = [
+        ".........W.........",
+        "........WWW........",
+        ".......WWWWW.......",
+        "......PWWWWWPP.....",
+        ".....PPPPPPPPPP....",
+        ".......WWWWWW......",
+        "......WWWWWWWW.....",
+        ".....PPWWWWWWPP....",
+        "....PPPPPPPPPPPP...",
+        "...PPPPPPPPPPPPPP..",
+        ".....WWWWWWWWWW....",
+        "....WWWWWWWWWWWW...",
+        "...PPWWWWWWWWWWPP..",
+        "..PPPPPPPPPPPPPPPP.",
+        ".PPPPPPPPPPPPPPPPPP",
+        "PPPPPPPPPPPPPPPPPPPP",
+        "........TTTT.......",
+        "........TTTT.......",
+        "........TTTT......."
+    ];
+
+        function drawBackground() {
+        const t = Date.now() / 1000;
+
+        // 1. Светлое бархатное ночное небо (сумеречный сапфир -> лазурь)
+        ctx.fillStyle = '#0e1b42';
+        ctx.fillRect(0, 0, W, 90);
+        ctx.fillStyle = '#15285c';
+        ctx.fillRect(0, 90, W, 90);
+        ctx.fillStyle = '#1e387a';
+        ctx.fillRect(0, 180, W, 90);
+
+        // Мягкий пиксельный дизеринг между слоями неба
+        ctx.fillStyle = '#15285c';
+        for (let x = 0; x < W; x += 4) ctx.fillRect(x, 88, 2, 2);
+        ctx.fillStyle = '#1e387a';
+        for (let x = 2; x < W; x += 4) ctx.fillRect(x, 178, 2, 2);
+
+        // 2. Мерцающие звёзды и спиральное созвездие
+        const stars = [
+            [28,22,'#fff'],[72,48,'#bae6fd'],[118,16,'#fff'],[162,58,'#e0f2fe'],
+            [212,26,'#fff'],[268,44,'#7dd3fc'],[318,14,'#fff'],[368,52,'#fef08a'],
+            [418,22,'#fff'],[458,48,'#bae6fd'],[48,84,'#fff'],[136,96,'#7dd3fc'],
+            [292,74,'#fff'],[388,88,'#bae6fd'],[442,92,'#fff'],[88,125,'#7dd3fc']
+        ];
+        for (let i = 0; i < stars.length; i++) {
+            const sx = Math.round((stars[i][0] - cameraX * 0.03 + W * 10) % W);
+            const sy = stars[i][1];
+            const pulse = Math.sin(t * 2.5 + i * 1.3);
+            ctx.fillStyle = stars[i][2];
+            ctx.fillRect(sx, sy, 1, 1);
+            if (pulse > 0.45) {
+                ctx.fillRect(sx - 1, sy, 3, 1);
+                ctx.fillRect(sx, sy - 1, 1, 3);
+            }
+        }
+
+        // Спиральное созвездие в правом верхнем углу
+        const galX = Math.round((395 - cameraX * 0.04 + W * 10) % W);
+        const galY = 44;
+        for (let a = 0; a < 28; a++) {
+            const angle = a * 0.45 + t * 0.3;
+            const rad = a * 0.85;
+            const gx = Math.round(galX + Math.cos(angle) * rad);
+            const gy = Math.round(galY + Math.sin(angle) * rad * 0.65);
+            ctx.fillStyle = a % 2 === 0 ? '#7dd3fc' : '#bae6fd';
+            ctx.fillRect(gx, gy, 1, 1);
+        }
+
+        // 3. Переливающееся Северное Сияние (голубой + бирюзовый + сиреневый отблеск)
+        for (let x = 0; x < W; x += 2) {
+            const worldX = x + cameraX * 0.07;
+            const wave = Math.sin(worldX * 0.014 + t * 1.1) * 18
+                       + Math.cos(worldX * 0.032 - t * 0.7) * 9;
+            const baseH = 42 + Math.sin(worldX * 0.025 + t * 1.8) * 16;
+            const topY = Math.round(28 + wave);
+            const botY = Math.round(topY + baseH);
+
+            // Плавный цветовой сдвиг вдоль волны (от лазурно-голубого к мятно-бирюзовому)
+            const colorShift = Math.sin(worldX * 0.02 + t * 1.5);
+
+            // Верхний лёгкий сиренево-голубой край лучей
+            ctx.fillStyle = 'rgba(167, 139, 250, 0.14)';
+            ctx.fillRect(x, topY - 12, 2, 14);
+
+            // Основное тело сияния (перелив голубого и бирюзового)
+            ctx.fillStyle = colorShift > 0
+                ? 'rgba(56, 189, 248, 0.22)'   // Небесно-голубой
+                : 'rgba(45, 212, 191, 0.20)';  // Нежно-бирюзовый
+            ctx.fillRect(x, topY, 2, baseH);
+
+            // Яркая светящаяся кромка снизу (ледяной голубой + мятный)
+            ctx.fillStyle = colorShift > 0.2
+                ? 'rgba(125, 211, 252, 0.42)'
+                : 'rgba(110, 231, 183, 0.36)';
+            ctx.fillRect(x, botY - 8, 2, 8);
+
+            // Мерцающие пиксельные искорки по нижнему краю сияния
+            if ((x + Math.floor(t * 10)) % 4 === 0) {
+                ctx.fillStyle = 'rgba(224, 242, 254, 0.65)';
+                ctx.fillRect(x, botY - 3, 2, 3);
+            }
+        }
+
+
+        // 4. Детальная скалистая гора с рваным гребнем и дизерингом (как на 3-й гифке)
+        const mShift = -Math.round((cameraX * 0.16) % 480);
+        const ridgePoints = [
+            [0,255],[35,235],[65,212],[95,192],[120,165],[145,142],[168,118],
+            [188,94],[202,104],[225,116],[252,134],[280,148],[315,168],[355,186],
+            [395,208],[440,232],[480,255]
+        ];
+
+        for (let rep = 0; rep < 2; rep++) {
+            const ox = mShift + rep * 480;
+
+            // Основной силуэт горы (глубокий синий индиго)
+            ctx.fillStyle = '#14155c';
+            ctx.beginPath();
+            ctx.moveTo(ox, 270);
+            for (let i = 0; i < ridgePoints.length; i++) {
+                ctx.lineTo(ox + ridgePoints[i][0], ridgePoints[i][1]);
+            }
+            ctx.lineTo(ox + 480, 270);
+            ctx.fill();
+
+            // Освещённый заснеженный правый склон с рваным краем
+            ctx.fillStyle = '#f1f5f9';
+            ctx.beginPath();
+            ctx.moveTo(ox + 188, 94);
+            ctx.lineTo(ox + 202, 104);
+            ctx.lineTo(ox + 225, 116);
+            ctx.lineTo(ox + 252, 134);
+            ctx.lineTo(ox + 280, 148);
+            ctx.lineTo(ox + 315, 168);
+            ctx.lineTo(ox + 355, 186);
+            ctx.lineTo(ox + 395, 208);
+            ctx.lineTo(ox + 360, 212);
+            ctx.lineTo(ox + 310, 192);
+            ctx.lineTo(ox + 285, 178);
+            ctx.lineTo(ox + 245, 158);
+            ctx.lineTo(ox + 220, 136);
+            ctx.lineTo(ox + 198, 122);
+            ctx.fill();
+
+            // Рельефные скальные уступы и снежные прожилки на теневой стороне
+            const snowStreaks = [
+                [162,126,18,3],[148,142,24,4],[132,158,32,3],[116,174,38,5],
+                [98,192,44,4],[78,208,48,6],[58,224,52,5],[175,112,12,2]
+            ];
+            for (let s = 0; s < snowStreaks.length; s++) {
+                const [sx, sy, sw, sh] = snowStreaks[s];
+                ctx.fillStyle = '#3730a3';
+                ctx.fillRect(ox + sx - 4, sy + 2, sw + 6, sh + 2);
+                ctx.fillStyle = '#cbd5e1';
+                ctx.fillRect(ox + sx, sy, sw, sh);
+                // Пиксельный дизеринг по краям снега
+                ctx.fillStyle = '#6366f1';
+                for (let dx = 0; dx < sw; dx += 4) {
+                    ctx.fillRect(ox + sx + dx, sy + sh, 2, 2);
+                }
+            }
+        }
+
+                        // 5. Яркая полная Луна, освещающая ночной путь
+        const moonX = Math.round(135 - cameraX * 0.03);
+        const moonY = 54;
+        // Широкий мягкий лунный ореол
+        ctx.fillStyle = 'rgba(186, 230, 253, 0.08)';
+        ctx.beginPath(); ctx.arc(moonX, moonY, 44, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = 'rgba(224, 242, 254, 0.14)';
+        ctx.beginPath(); ctx.arc(moonX, moonY, 30, 0, Math.PI * 2); ctx.fill();
+        // Диск Луны с пиксельными кратерами
+        ctx.fillStyle = '#f0f9ff';
+        ctx.beginPath(); ctx.arc(moonX, moonY, 19, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#bae6fd';
+        ctx.fillRect(moonX - 9, moonY - 6, 7, 5);
+        ctx.fillRect(moonX + 4, moonY + 4, 6, 5);
+        ctx.fillRect(moonX - 3, moonY + 7, 5, 3);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(moonX - 10, moonY - 12, 8, 4);
+
+        // 6. Длинные распростёртые бело-голубые облака
+        const longClouds = [
+            { x: 10,  y: 66,  w: 155, speed: 4.2 },
+            { x: 240, y: 46,  w: 190, speed: 3.1 },
+            { x: 470, y: 78,  w: 165, speed: 5.0 },
+            { x: 690, y: 58,  w: 180, speed: 3.6 }
+        ];
+        for (let i = 0; i < longClouds.length; i++) {
+            const cl = longClouds[i];
+            const span = 880;
+            const cx = Math.round(((cl.x + t * cl.speed - cameraX * 0.1) % span + span) % span - 180);
+            const cy = cl.y;
+            const cw = cl.w;
+
+            // Полупрозрачный длинный шлейф (подложка)
+            ctx.fillStyle = 'rgba(125, 211, 252, 0.18)';
+            ctx.fillRect(cx, cy + 5, cw, 4);
+            ctx.fillRect(cx + 18, cy + 2, cw - 36, 9);
+
+            // Нежно-голубой объём облака
+            ctx.fillStyle = 'rgba(186, 230, 253, 0.34)';
+            ctx.fillRect(cx + 14, cy + 3, cw - 28, 5);
+            ctx.fillRect(cx + 34, cy - 1, Math.round(cw * 0.45), 5);
+            ctx.fillRect(cx + Math.round(cw * 0.55), cy, Math.round(cw * 0.28), 4);
+
+            // Светлая бело-голубая верхняя кромка, подсвеченная луной
+            ctx.fillStyle = 'rgba(240, 249, 255, 0.52)';
+            ctx.fillRect(cx + 24, cy + 2, cw - 52, 2);
+            ctx.fillRect(cx + 40, cy - 2, Math.round(cw * 0.35), 2);
+        }
+
+    }
+
+     function drawWorld() {
+        const cam = Math.round(cameraX);
+        const t = Date.now() / 1000;
+
+        // 1. Водопады с пенящимися брызгами
+        for (let i = 0; i < waterfalls.length; i++) {
+            const wf = waterfalls[i];
+            if (wf.x + wf.w < cam || wf.x > cam + W) continue;
+            const wx = wf.x - cam;
+            ctx.fillStyle = 'rgba(14, 165, 233, 0.25)';
+            ctx.fillRect(wx, wf.y, wf.w, wf.h);
+            ctx.fillStyle = 'rgba(125, 211, 252, 0.45)';
+            ctx.fillRect(wx + 3, wf.y, wf.w - 6, wf.h);
+
+            const offset = Math.floor(Date.now() / 55) % 16;
+            ctx.fillStyle = '#e0f2fe';
+            for (let y = offset; y < wf.h; y += 16) {
+                ctx.fillRect(wx + 4, y, 2, 9);
+                ctx.fillRect(wx + wf.w - 7, (y + 8) % wf.h, 2, 8);
+                ctx.fillRect(wx + Math.floor(wf.w / 2), (y + 4) % wf.h, 1, 6);
+            }
+        }
+
+        // 2. Древние рунические колонны с капителями
+        for (let i = 0; i < pillars.length; i++) {
+            const pl = pillars[i];
+            if (pl.x + 24 < cam || pl.x > cam + W) continue;
+            const px = pl.x - cam;
+            ctx.fillStyle = '#1e1b4b';
+            ctx.fillRect(px - 2, pl.y, 20, 5);
+            ctx.fillRect(px, pl.y + 5, 16, pl.h - 10);
+            ctx.fillRect(px - 2, pl.y + pl.h - 5, 20, 5);
+            ctx.fillStyle = '#312e81';
+            ctx.fillRect(px + 2, pl.y + 6, 4, pl.h - 12);
+            ctx.fillStyle = '#38bdf8';
+            ctx.fillRect(px + 7, pl.y + 14, 2, pl.h - 28);
+        }
+
+        // 3. Детализированные пиксельные ёлки (из матрицы)
+        const pinePalette = {
+            'W': '#e0f2fe',
+            'P': '#5b468a',
+            'T': '#2a1d36'
+        };
+        for (let i = 0; i < trees.length; i++) {
+            const tr = trees[i];
+            if (tr.x + 45 < cam || tr.x - 45 > cam + W) continue;
+            const scale = tr.scale >= 1.05 ? 3 : 2;
+            const spriteW = 19 * scale;
+            const spriteH = 19 * scale;
+            const tx = tr.x - cam - Math.floor(spriteW / 2);
+            const ty = tr.y - spriteH;
+            pinePalette['P'] = tr.color;
+            drawSpriteMatrix(pineSprite, pinePalette, tx, ty, scale, false);
+        }
+
+        // 4. БЛОКИ ЗЕМЛИ И УСТУПОВ 1-В-1 КАК НА РЕФЕРЕНСЕ!
+        for (let i = 0; i < platforms.length; i++) {
+            const p = platforms[i];
+            if (p.x + p.w < cam || p.x > cam + W) continue;
+            const px = p.x - cam;
+
+            // Глубокий тёмно-индиговый скальный массив
+            ctx.fillStyle = '#151238';
+            ctx.fillRect(px, p.y + 4, p.w, p.h - 4);
+
+            // Тёмная внутренняя рамка по краям блока
+            ctx.fillStyle = '#0c0a24';
+            ctx.fillRect(px, p.y + 6, 2, p.h - 6);
+            ctx.fillRect(px + p.w - 2, p.y + 6, 2, p.h - 6);
+
+            // Округлые тёмно-фиолетовые камни и вкрапления ледяных валунов внутри породы
+            for (let by = p.y + 14; by < p.y + p.h - 8; by += 14) {
+                const rowShift = ((by / 14) % 2) * 12;
+                for (let bx = px + 8 + rowShift; bx < px + p.w - 14; bx += 24) {
+                    const seed = (bx + by) % 5;
+                    if (seed === 0 && p.h > 30) {
+                        // Светлый ледяной камень с белым бликом (как внизу слева на референсе)
+                        ctx.fillStyle = '#38bdf8';
+                        ctx.fillRect(bx, by, 10, 7);
+                        ctx.fillStyle = '#bae6fd';
+                        ctx.fillRect(bx + 1, by + 1, 8, 5);
+                        ctx.fillStyle = '#ffffff';
+                        ctx.fillRect(bx + 2, by + 1, 5, 2);
+                    } else {
+                        // Округлый тёмный валун породы
+                        ctx.fillStyle = '#241f57';
+                        ctx.fillRect(bx + 1, by, 8, 6);
+                        ctx.fillRect(bx, by + 1, 10, 4);
+                        ctx.fillStyle = '#312b73';
+                        ctx.fillRect(bx + 2, by + 1, 4, 2);
+                    }
+                }
+            }
+
+            if (p.snow) {
+                // 3-слойный пушистый волнистый сугроб сверху (белый -> голубой -> синяя тень)
+                // Слой 3: глубокая синяя тень под сугробом
+                ctx.fillStyle = '#3b82f6';
+                ctx.fillRect(px - 1, p.y + 4, p.w + 2, 4);
+
+                // Слой 2: нежно-голубой объём снега
+                ctx.fillStyle = '#7dd3fc';
+                ctx.fillRect(px - 2, p.y + 2, p.w + 4, 4);
+
+                // Слой 1: яркая белая шапка сугроба с выступающими краями
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(px - 2, p.y - 1, p.w + 4, 4);
+                ctx.fillRect(px, p.y - 2, p.w, 2);
+
+                // Округлые волны свисающего снега с шагом 10px
+                for (let sx = px - 1; sx < px + p.w - 6; sx += 10) {
+                    const waveH = ((sx + p.x) % 20 === 0) ? 3 : 2;
+                    // Синяя тень волны
+                    ctx.fillStyle = '#2563eb';
+                    ctx.fillRect(sx + 1, p.y + 5 + waveH, 6, 2);
+                    // Голубой полутон волны
+                    ctx.fillStyle = '#7dd3fc';
+                    ctx.fillRect(sx, p.y + 4, 8, waveH + 1);
+                    // Белый верх волны
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fillRect(sx + 1, p.y + 3, 6, waveH);
+                }
+
+                // Оформление нижней грани парящих островков (округлые ледяные комья + сосульки)
+                if (p.h <= 20) {
+                    for (let bx = px + 2; bx < px + p.w - 6; bx += 10) {
+                        ctx.fillStyle = '#3b82f6';
+                        ctx.fillRect(bx, p.y + p.h - 2, 7, 4);
+                        ctx.fillStyle = '#7dd3fc';
+                        ctx.fillRect(bx + 1, p.y + p.h - 1, 5, 4);
+                        ctx.fillStyle = '#ffffff';
+                        ctx.fillRect(bx + 2, p.y + p.h, 3, 2);
+                    }
+                    // Длинные острые сосульки
+                    for (let ix = px + 8; ix < px + p.w - 8; ix += 24) {
+                        const icicleLen = 7 + (ix % 6);
+                        ctx.fillStyle = '#38bdf8';
+                        ctx.fillRect(ix, p.y + p.h + 2, 3, Math.floor(icicleLen * 0.6));
+                        ctx.fillStyle = '#bae6fd';
+                        ctx.fillRect(ix + 1, p.y + p.h + 2, 1, icicleLen);
+                        ctx.fillStyle = '#ffffff';
+                        ctx.fillRect(ix + 1, p.y + p.h + 2, 1, 3);
+                    }
+                }
+            }
+        }
+
+        // 5. Пурпурно-ледяной деревянный мостик (как на референсе!)
+        if (bridge.x + bridge.w >= cam && bridge.x <= cam + W) {
+            const bx = bridge.x - cam;
+            if (lever.active) {
+                // Пурпурные доски моста
+                ctx.fillStyle = '#581c87';
+                ctx.fillRect(bx, bridge.y + 3, bridge.w, 6);
+                ctx.fillStyle = '#7e22ce';
+                ctx.fillRect(bx, bridge.y + 2, bridge.w, 4);
+                // Снежок поверх моста
+                ctx.fillStyle = '#7dd3fc';
+                ctx.fillRect(bx, bridge.y, bridge.w, 3);
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(bx + 4, bridge.y - 1, bridge.w - 8, 2);
+            } else {
+                ctx.fillStyle = 'rgba(192, 132, 252, 0.32)';
+                for (let x = bx; x < bx + bridge.w; x += 10) {
+                    ctx.fillRect(x, bridge.y + 2, 5, 2);
+                }
+            }
+        }
+
+        // 6. Крупные гранёные кристаллы, растущие из снега (как справа на референсе)
+        for (let i = 0; i < decorCrystals.length; i++) {
+            const dc = decorCrystals[i];
+            if (dc.x + 18 < cam || dc.x - 18 > cam + W) continue;
+            const dx = dc.x - cam;
+
+            ctx.fillStyle = 'rgba(56, 189, 248, 0.22)';
+            ctx.beginPath();
+            ctx.arc(dx + 2, dc.y - 8, 14, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Левый малый кристалл
+            ctx.fillStyle = '#0284c7';
+            ctx.beginPath();
+            ctx.moveTo(dx - 8, dc.y);
+            ctx.lineTo(dx - 4, dc.y - 11);
+            ctx.lineTo(dx + 1, dc.y);
+            ctx.fill();
+
+            // Главный высокий кристалл
+            ctx.fillStyle = '#06b6d4';
+            ctx.beginPath();
+            ctx.moveTo(dx - 2, dc.y);
+            ctx.lineTo(dx + 4, dc.y - 17);
+            ctx.lineTo(dx + 10, dc.y);
+            ctx.fill();
+
+            // Светлая левая грань кристалла
+            ctx.fillStyle = '#67e8f9';
+            ctx.beginPath();
+            ctx.moveTo(dx - 2, dc.y);
+            ctx.lineTo(dx + 4, dc.y - 17);
+            ctx.lineTo(dx + 4, dc.y);
+            ctx.fill();
+
+            // Белый ледяной блик
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(dx + 2, dc.y - 13, 2, 7);
+        }
+
+        // 7. Фонарики-чекпоинты
+        for (let i = 0; i < checkpoints.length; i++) {
+            const cp = checkpoints[i];
+            if (cp.x + 15 < cam || cp.x - 15 > cam + W) continue;
+            const cx = cp.x - cam;
+            ctx.fillStyle = '#334155';
+            ctx.fillRect(cx - 1, cp.y - 20, 2, 20);
+            ctx.fillRect(cx - 4, cp.y - 20, 8, 2);
+            if (cp.lit) {
+                ctx.fillStyle = 'rgba(250, 204, 21, 0.35)';
+                ctx.beginPath();
+                ctx.arc(cx, cp.y - 14, 9, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#facc15';
+                ctx.fillRect(cx - 2, cp.y - 17, 4, 5);
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(cx - 1, cp.y - 16, 2, 3);
+            } else {
+                ctx.fillStyle = '#64748b';
+                ctx.fillRect(cx - 2, cp.y - 17, 4, 5);
+            }
+        }
+
+        const bob = Math.round(Math.sin(Date.now() / 220) * 2);
+
+        // 8. Собираемые кристаллы
+        for (let i = 0; i < gems.length; i++) {
+const g = gems[i];
+if (g.taken || g.x + 12 < cam || g.x - 12 > cam + W) continue;
+const gx = g.x - cam;
+const gy = g.y + bob;
+ctx.fillStyle = 'rgba(56, 189, 248, 0.3)';
+ctx.beginPath();
+ctx.arc(gx, gy, 9, 0, Math.PI * 2);
+ctx.fill();
+ctx.fillStyle = '#0ea5e9';
+ctx.fillRect(gx - 3, gy - 4, 6, 8);
+ctx.fillStyle = '#7dd3fc';
+ctx.fillRect(gx - 4, gy - 2, 8, 4);
+ctx.fillStyle = '#ffffff';
+ctx.fillRect(gx - 2, gy - 3, 2, 3);
+}
+// 9. Рычаг
+if (lever.x + 15 >= cam && lever.x - 15 <= cam + W) {
+const lx = lever.x - cam;
+ctx.fillStyle = '#475569';
+ctx.fillRect(lx - 4, lever.y + 8, 12, 4);
+ctx.fillStyle = lever.active ? '#4ade80' : '#f87171';
+const stickX = lever.active ? lx + 4 : lx - 2;
+ctx.fillRect(stickX, lever.y, 3, 9);
+ctx.fillRect(stickX - 1, lever.y - 2, 5, 4);
+}
+// 10. Золотой ключ
+if (!keyItem.taken && keyItem.x + 15 >= cam && keyItem.x - 15 <= cam + W) {
+const kx = keyItem.x - cam;
+const ky = keyItem.y + bob;
+ctx.fillStyle = 'rgba(250, 204, 21, 0.35)';
+ctx.beginPath();
+ctx.arc(kx, ky, 10, 0, Math.PI * 2);
+ctx.fill();
+ctx.fillStyle = '#eab308';
+ctx.fillRect(kx - 4, ky - 4, 6, 6);
+ctx.fillStyle = '#fef08a';
+ctx.fillRect(kx - 3, ky - 3, 3, 3);
+ctx.fillStyle = '#eab308';
+ctx.fillRect(kx + 2, ky - 2, 7, 2);
+ctx.fillRect(kx + 6, ky, 2, 3);
+}
+// 11. Финальная руническая дверь
+if (door.x + door.w >= cam && door.x - 100 <= cam + W) {
+const dx = door.x - cam;
+ctx.fillStyle = '#1e1b4b';
+ctx.fillRect(dx - 4, door.y - 4, door.w + 8, door.h + 4);
+ctx.fillStyle = '#312e81';
+ctx.fillRect(dx - 2, door.y - 2, door.w + 4, door.h + 2);
+ctx.fillStyle = door.open ? '#7dd3fc' : '#0f172a';
+ctx.fillRect(dx, door.y, door.w, door.h);
+ctx.fillStyle = (hasKey && totalGems >= gems.length) ? '#4ade80' : '#38bdf8';
+ctx.fillRect(dx + 16, door.y + 14, 4, 22);
+ctx.fillRect(dx + 11, door.y + 21, 14, 4);
+if (door.hint) {
+ctx.fillStyle = 'rgba(15, 23, 54, 0.92)';
+ctx.fillRect(dx - 110, door.y - 34, 195, 26);
+ctx.fillStyle = '#ffd700';
+ctx.font = 'bold 10px sans-serif';
+ctx.fillText('Нужны все 8 💎 и 🗝️ Ключ!', dx - 100, door.y - 17);
+}
+}
+
+        // 11.5. Органичный морозный туман у земли и травы (разной формы и растяжения)
+        const fogBanks = [
+            { baseX: 20,   y: 232, w: 140, h: 16, speed: 6.5, phase: 0.0 },
+            { baseX: 210,  y: 238, w: 195, h: 14, speed: 4.8, phase: 1.7 },
+            { baseX: 460,  y: 228, w: 165, h: 18, speed: 7.2, phase: 3.1 },
+            { baseX: 690,  y: 236, w: 210, h: 15, speed: 5.3, phase: 4.5 },
+            { baseX: 950,  y: 230, w: 175, h: 17, speed: 6.0, phase: 2.2 },
+            { baseX: 1180, y: 239, w: 220, h: 13, speed: 4.4, phase: 5.4 }
+        ];
+        const fogSpan = 1420;
+        for (let f = 0; f < fogBanks.length; f++) {
+            const fb = fogBanks[f];
+            // Плавное дыхание (растяжение и сжатие ширины клуба тумана)
+            const stretch = Math.round(Math.sin(t * 0.9 + fb.phase) * 22);
+            const fw = fb.w + stretch;
+            const fx = Math.round(((fb.baseX + t * fb.speed - cam * 0.72) % fogSpan + fogSpan) % fogSpan - 220);
+            const fy = fb.y + Math.round(Math.cos(t * 0.7 + fb.phase) * 2);
+
+            if (fx + fw < -20 || fx > W + 20) continue;
+
+            // Внешняя мягкая дымка
+            ctx.fillStyle = 'rgba(186, 230, 253, 0.11)';
+            ctx.fillRect(fx, fy + 4, fw, fb.h - 4);
+            ctx.fillRect(fx + 16, fy, fw - 32, fb.h + 4);
+
+            // Внутренний более плотный, но неровный слой тумана
+            ctx.fillStyle = 'rgba(224, 242, 254, 0.14)';
+            ctx.fillRect(fx + 28, fy + 3, Math.round(fw * 0.55), fb.h - 5);
+            ctx.fillRect(fx + Math.round(fw * 0.42), fy + 6, Math.round(fw * 0.45), fb.h - 7);
+        }
+
+// 12. БИРЮЗОВАЯ ЗАСНЕЖЕННАЯ ТРАВА И ЛЕДЯНЫЕ КОЛОКОЛЬЧИКИ ВНИЗУ!
+for (let gx = -12; gx < W + 12; gx += 4) {
+const worldGx = gx + Math.round(cam * 0.85);
+const seed = Math.abs(Math.sin(worldGx * 12.9898) * 43758.5453);
+const hVar = Math.floor((seed % 1) * 18);
+const bladeH = 10 + hVar;
+const wind = Math.round(Math.sin(t * 2.4 + worldGx * 0.06) * 3);
+// Глубокий бирюзовый корень и бирюзовый стебель
+ctx.fillStyle = (gx % 8 === 0) ? '#0f766e' : '#0d9488';
+ctx.fillRect(gx, 270 - Math.floor(bladeH * 0.5), 2, Math.floor(bladeH * 0.5));
+ctx.fillStyle = '#14b8a6';
+ctx.fillRect(gx + Math.round(wind * 0.5), 270 - Math.floor(bladeH * 0.8), 2, Math.floor(bladeH * 0.35));
+// Морозно-бирюзовый кончик со снежным инеем сверху
+ctx.fillStyle = '#5eead4';
+ctx.fillRect(gx + wind, 270 - bladeH, 2, 3);
+ctx.fillStyle = '#e0f2fe';
+ctx.fillRect(gx + wind, 270 - bladeH - 1, 2, 2);
+// Морозный сине-голубой колокольчик со снежинкой
+if (Math.abs(worldGx) % 52 === 0) {
+const fx = gx + wind;
+const fy = 270 - bladeH - 3;
+ctx.fillStyle = '#0284c7';
+ctx.fillRect(fx - 2, fy, 5, 4);
+ctx.fillStyle = '#38bdf8';
+ctx.fillRect(fx - 1, fy - 3, 3, 4);
+ctx.fillStyle = '#ffffff';
+ctx.fillRect(fx, fy - 3, 2, 2);
+}
+}
+// 13. Частицы
+for (let i = 0; i < particles.length; i++) {
+const pt = particles[i];
+ctx.fillStyle = pt.color;
+ctx.fillRect(Math.round(pt.x - cam), Math.round(pt.y), 2, 2);
+}
+}
+function drawPlayer() {
+const look = window.playerLook;
+const px = Math.round(player.x - cameraX) - 2;
+const py = Math.round(player.y) - 2;
+const bobY = Math.abs(Math.sin(player.animTimer)) > 0.6 ? -1 : 0;
+        if (!window.cachedHeroCanvas && typeof window.makeHero === 'function') {
+            window.cachedHeroCanvas = window.makeHero(window.playerLook, 1);
+        }
+        if (window.cachedHeroCanvas) {
+            ctx.save();
+            const drawW = 28;
+            const drawH = 40;
+            const drawX = px - 4;
+            const drawY = py + bobY - 12;
+
+            if (player.facing === -1) {
+                ctx.translate(drawX + drawW, drawY);
+                ctx.scale(-1, 1);
+                ctx.drawImage(window.cachedHeroCanvas, 0, 0, drawW, drawH);
+            } else {
+                ctx.drawImage(window.cachedHeroCanvas, drawX, drawY, drawW, drawH);
+            }
+            ctx.restore();
+        }
+
+}
+function drawSnow() {
+ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+for (let i = 0; i < snowflakes.length; i++) {
+const s = snowflakes[i];
+ctx.fillRect(Math.round(s.x), Math.round(s.y), s.s, s.s);
+}
+}
+
+function loop() {
+update();
+drawBackground();
+drawWorld();
+drawPlayer();
+drawSnow();
+requestAnimationFrame(loop);
+}
+updateHUD();
+loop();
+})();
+
+// === ПОЛНОЭКРАННЫЙ ПОРТАЛ В 2040 ГОД + 3D-ИССЛЕДОВАНИЕ ГАЛАКТИК ===
+(function initCyberTimePortal() {
+    const canvas = document.getElementById('cyberCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+
+    let state = 'intro'; // 'intro' | 'warp' | 'arrived' | 'cruise'
+    let warpSpeed = 3.2;
+    let currentYear = 2026;
+    let phraseIdx = 0;
+    let lightYears = 0;
+
+    let pointerX = window.innerWidth / 2;
+    let pointerY = window.innerHeight / 2;
+    let shipX = pointerX;
+    let shipY = pointerY;
+    const stardust = [];
+
+    const futurePhrases = [
+        "Привет из 2040 года! Да-да, это ты — только чуть старше, мудрее и всё такая же невероятная!",
+        "Я прилетела сказать тебе: что все твои мечты, цели и желания, о которых ты думаешь сейчас - сбылись лучшим для тебя образом.",
+        "Поэтому ничего не бойся! Все самое лучшее еще впереди.",
+         "А ещё я оставила для тебя подарок из будущего . Открой его, а потом отправляйся в путешествие по галактикам под любимый трек!"
+    ];
+
+    const stars = [];
+    for (let i = 0; i < 240; i++) {
+        stars.push({
+            x: (Math.random() - 0.5) * 2000,
+            y: (Math.random() - 0.5) * 2000,
+            z: Math.random() * 1000 + 1,
+            color: i % 4 === 0 ? '#00f3ff' : (i % 7 === 0 ? '#ff00ea' : '#ffffff')
+        });
+    }
+
+    const cosmosQueue = [];
+    const planetPresets = [
+        { type: 'ringed',  c1: '#c084fc', c2: '#581c87', ringColor: 'rgba(240, 171, 252, 0.55)', baseR: 120 },
+        { type: 'nebula',  c1: 'rgba(255, 0, 234, 0.25)', c2: 'rgba(56, 189, 248, 0.16)', baseR: 230 },
+        { type: 'cyber',   c1: '#0f172a', c2: '#00f3ff', ringColor: '#ff00ea', baseR: 105 },
+        { type: 'galaxy',  c1: '#fef08a', c2: '#38bdf8', ringColor: '#e879f9', baseR: 135 },
+        { type: 'ice',     c1: '#7dd3fc', c2: '#0369a1', ringColor: '#ffffff', baseR: 115 },
+        { type: 'nebula',  c1: 'rgba(45, 212, 191, 0.22)', c2: 'rgba(168, 85, 247, 0.18)', baseR: 240 },
+        { type: 'lava',    c1: '#450a0a', c2: '#f97316', ringColor: '#facc15', baseR: 100 },
+        { type: 'ringed',  c1: '#38bdf8', c2: '#1e3a8a', ringColor: 'rgba(125, 211, 252, 0.5)', baseR: 130 }
+    ];
+    let presetCounter = 0;
+
+    function spawnCosmicBody(initialZ) {
+        const preset = planetPresets[presetCounter % planetPresets.length];
+        presetCounter++;
+        const side = (presetCounter % 2 === 0) ? 1 : -1;
+        const offsetX = side * (260 + Math.random() * 480);
+        const offsetY = (Math.random() - 0.5) * 400;
+
+        cosmosQueue.push({
+            x: offsetX,
+            y: offsetY,
+            z: initialZ || (1150 + Math.random() * 250),
+            preset: preset,
+            spin: Math.random() * Math.PI * 2
+        });
+    }
+
+    for (let i = 0; i < 5; i++) {
+        spawnCosmicBody(350 + i * 240);
+    }
+
+    // Загружаем фото билборда для города 2040 года
+    const billboardImg = new Image();
+    billboardImg.src = 'images/billboard_2040.jpg';
+
+    const hoverCars = [
+        { x: 50, y: 150, speed: 2.6, color: '#00f3ff' },
+        { x: 420, y: 210, speed: -2.2, color: '#ff00ea' },
+        { x: 250, y: 110, speed: 3.4, color: '#fde047' },
+        { x: 680, y: 175, speed: -2.9, color: '#00f3ff' }
+    ];
+
+    function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        ctx.imageSmoothingEnabled = false;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    window.addEventListener('mousemove', function(e) {
+        pointerX = e.clientX;
+        pointerY = e.clientY;
+    });
+    window.addEventListener('touchmove', function(e) {
+        if (e.touches && e.touches[0]) {
+            pointerX = e.touches[0].clientX;
+            pointerY = e.touches[0].clientY;
+        }
+    }, { passive: true });
+
+    canvas.addEventListener('click', function(e) {
+        if (state !== 'cruise') return;
+        for (let i = 0; i < 24; i++) {
+            const angle = (Math.PI * 2 * i) / 24;
+            const spd = 2.0 + Math.random() * 4.5;
+            stardust.push({
+                x: e.clientX,
+                y: e.clientY,
+                vx: Math.cos(angle) * spd,
+                vy: Math.sin(angle) * spd,
+                life: 40 + Math.random() * 20,
+                color: i % 2 === 0 ? '#00f3ff' : '#ff00ea'
+            });
+        }
+    });
+
+    window.startTimeWarp = function() {
+        state = 'warp';
+        warpSpeed = 14;
+        currentYear = 2026;
+        document.getElementById('cyberIntroLayer').style.display = 'none';
+        document.getElementById('cyberWarpHud').style.display = 'block';
+
+        const yearEl = document.getElementById('warpYearCounter');
+        const yearTimer = setInterval(function() {
+            if (currentYear < 2040) {
+                currentYear++;
+                yearEl.textContent = currentYear;
+                warpSpeed += 3.2;
+            } else {
+                clearInterval(yearTimer);
+                setTimeout(arriveIn2040, 600);
+            }
+        }, 190);
+    };
+
+    function arriveIn2040() {
+        state = 'arrived';
+        document.getElementById('cyberWarpHud').style.display = 'none';
+        document.getElementById('cyberDialogueLayer').style.display = 'block';
+        phraseIdx = 0;
+        typePhrase(futurePhrases[0]);
+    }
+
+    window.startGalaxyCruise = function() {
+        state = 'cruise';
+        lightYears = 0;
+        document.getElementById('cyberDialogueLayer').style.display = 'none';
+        const cruiseHud = document.getElementById('cyberCruiseHud');
+        if (cruiseHud) cruiseHud.style.display = 'block';
+        shipX = canvas.width / 2;
+        shipY = canvas.height / 2;
+    };
+
+    let typeTimer = null;
+    function typePhrase(text) {
+        clearInterval(typeTimer);
+        const textEl = document.getElementById('cyberDialogueText');
+        textEl.textContent = '';
+        let i = 0;
+        typeTimer = setInterval(function() {
+            textEl.textContent += text[i];
+            i++;
+            if (i >= text.length) clearInterval(typeTimer);
+        }, 22);
+    }
+
+    window.nextCyberPhrase = function() {
+        phraseIdx++;
+        if (phraseIdx < futurePhrases.length) {
+            typePhrase(futurePhrases[phraseIdx]);
+        }
+        if (phraseIdx >= futurePhrases.length - 1) {
+            document.getElementById('cyberNextPhraseBtn').style.display = 'none';
+            document.getElementById('cyberFinishBtn').style.display = 'inline-block';
+        }
+    };
+
+    function drawCosmicBody(obj, sx, sy, scale) {
+        const p = obj.preset;
+        const r = p.baseR * scale;
+        if (r < 2) return;
+
+        ctx.save();
+        ctx.translate(sx, sy);
+
+        if (p.type === 'nebula') {
+            const g1 = ctx.createRadialGradient(0, 0, r * 0.05, 0, 0, r);
+            g1.addColorStop(0, p.c1);
+            g1.addColorStop(0.55, p.c2);
+            g1.addColorStop(1, 'transparent');
+            ctx.fillStyle = g1;
+            ctx.beginPath();
+            ctx.arc(0, 0, r, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#ffffff';
+            for (let s = 0; s < 8; s++) {
+                const ang = obj.spin + s * 0.8;
+                const dist = r * (0.15 + (s % 4) * 0.14);
+                ctx.fillRect(Math.cos(ang) * dist, Math.sin(ang) * dist, Math.max(2, 2.5 * scale), Math.max(2, 2.5 * scale));
+            }
+        } else if (p.type === 'galaxy') {
+            obj.spin += 0.006;
+            ctx.rotate(obj.spin);
+            const coreGrad = ctx.createRadialGradient(0, 0, 1, 0, 0, r * 0.85);
+            coreGrad.addColorStop(0, '#ffffff');
+            coreGrad.addColorStop(0.25, p.c1);
+            coreGrad.addColorStop(0.6, 'rgba(56, 189, 248, 0.25)');
+            coreGrad.addColorStop(1, 'transparent');
+            ctx.fillStyle = coreGrad;
+            ctx.beginPath();
+            ctx.ellipse(0, 0, r, r * 0.55, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            for (let arm = 0; arm < 2; arm++) {
+                for (let k = 1; k < 24; k++) {
+                    const a = k * 0.32 + arm * Math.PI;
+                    const dist = (k / 24) * r * 0.9;
+                    const gx = Math.cos(a) * dist;
+                    const gy = Math.sin(a) * dist * 0.55;
+                    ctx.fillStyle = k % 2 === 0 ? p.c2 : p.ringColor;
+                    const dot = Math.max(2, 3.5 * scale);
+                    ctx.fillRect(gx, gy, dot, dot);
+                }
+            }
+        } else {
+            const atmo = ctx.createRadialGradient(0, 0, r * 0.85, 0, 0, r * 1.25);
+            atmo.addColorStop(0, p.c1);
+            atmo.addColorStop(1, 'transparent');
+            ctx.fillStyle = atmo;
+            ctx.beginPath();
+            ctx.arc(0, 0, r * 1.25, 0, Math.PI * 2);
+            ctx.fill();
+
+            const bodyGrad = ctx.createRadialGradient(-r * 0.35, -r * 0.35, r * 0.1, 0, 0, r);
+            bodyGrad.addColorStop(0, p.c1);
+            bodyGrad.addColorStop(0.75, p.c2);
+            bodyGrad.addColorStop(1, '#050714');
+            ctx.fillStyle = bodyGrad;
+            ctx.beginPath();
+            ctx.arc(0, 0, r, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(0, 0, r, 0, Math.PI * 2);
+            ctx.clip();
+
+            if (p.type === 'cyber') {
+                ctx.strokeStyle = p.c2;
+                ctx.lineWidth = Math.max(1, 2 * scale);
+                for (let lat = -r * 0.6; lat <= r * 0.6; lat += r * 0.3) {
+                    ctx.beginPath();
+                    ctx.moveTo(-r, lat);
+                    ctx.lineTo(r, lat + r * 0.15);
+                    ctx.stroke();
+                }
+                ctx.fillStyle = p.ringColor;
+                for (let d = 0; d < 12; d++) {
+                    const dx = Math.sin(d * 2.1) * r * 0.65;
+                    const dy = Math.cos(d * 1.7) * r * 0.65;
+                    ctx.fillRect(dx, dy, Math.max(2, 3.5 * scale), Math.max(2, 3.5 * scale));
+}
+} else if (p.type === 'lava') {
+ctx.strokeStyle = p.c2;
+ctx.lineWidth = Math.max(2, 3 * scale);
+ctx.beginPath();
+ctx.moveTo(-r * 0.7, -r * 0.2);
+ctx.lineTo(-r * 0.1, r * 0.1);
+ctx.lineTo(r * 0.5, -r * 0.3);
+ctx.stroke();
+} else if (p.type === 'ice') {
+ctx.fillStyle = 'rgba(255, 255, 255, 0.25)';
+ctx.fillRect(-r, -r * 0.35, r * 2, r * 0.16);
+ctx.fillRect(-r, r * 0.2, r * 2, r * 0.14);
+}
+ctx.restore();
+if (p.type === 'ringed') {
+ctx.strokeStyle = p.ringColor;
+ctx.lineWidth = Math.max(2, 6 * scale);
+ctx.beginPath();
+ctx.ellipse(0, 0, r * 2.1, r * 0.52, -0.28, 0, Math.PI * 2);
+ctx.stroke();
+ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
+ctx.lineWidth = Math.max(1, 2 * scale);
+ctx.beginPath();
+ctx.ellipse(0, 0, r * 2.45, r * 0.62, -0.28, 0, Math.PI * 2);
+ctx.stroke();
+}
+}
+ctx.restore();
+}
+function drawLargeHero(cx, cy, scale) {
+if (!window.cachedHeroCanvas && typeof window.makeHero === 'function') {
+window.cachedHeroCanvas = window.makeHero(window.playerLook, 1);
+}
+if (window.cachedHeroCanvas) {
+const bob = Math.round(Math.sin(Date.now() / 260) * 4);
+const heroW = Math.round(36 * (scale * 0.48));
+const heroH = Math.round(52 * (scale * 0.48));
+const drawX = Math.round(cx + 7 * scale - heroW / 2);
+const drawY = Math.round(cy + 16 * scale - heroH + bob);
+ctx.drawImage(window.cachedHeroCanvas, drawX, drawY, heroW, heroH);
+}
+}
+function drawPixelStarship(x, y) {
+const look = window.playerLook || { hair: '#ff7eb6', hat: '#5f4b8b' };
+const px = Math.round(x);
+const py = Math.round(y);
+const flame = 16 + Math.round(Math.sin(Date.now() / 35) * 7);
+ctx.fillStyle = '#00f3ff';
+ctx.fillRect(px - 26 - flame, py - 4, flame, 8);
+ctx.fillStyle = '#ffffff';
+ctx.fillRect(px - 26 - Math.floor(flame * 0.6), py - 2, Math.floor(flame * 0.6), 4);
+ctx.fillStyle = '#1e293b';
+ctx.fillRect(px - 24, py - 10, 44, 20);
+ctx.fillStyle = '#38bdf8';
+ctx.fillRect(px - 20, py - 14, 32, 28);
+ctx.fillStyle = '#f8fafc';
+ctx.fillRect(px + 12, py - 6, 18, 12);
+ctx.fillStyle = '#ff00ea';
+ctx.fillRect(px - 24, py - 14, 8, 4);
+ctx.fillRect(px - 24, py + 10, 8, 4);
+ctx.fillStyle = 'rgba(186, 230, 253, 0.45)';
+ctx.fillRect(px - 6, py - 20, 20, 12);
+ctx.fillStyle = look.hair;
+ctx.fillRect(px, py - 15, 8, 6);
+ctx.fillStyle = look.hat || '#5f4b8b';
+ctx.fillRect(px + 1, py - 18, 6, 3);
+}
+function drawCity2040(w, h) {
+const grad = ctx.createLinearGradient(0, 0, 0, h);
+grad.addColorStop(0, '#040612');
+grad.addColorStop(0.55, '#130b3b');
+grad.addColorStop(1, '#221859');
+ctx.fillStyle = grad;
+ctx.fillRect(0, 0, w, h);
+// Неоновая луна справа сверху
+ctx.fillStyle = 'rgba(255, 0, 234, 0.16)';
+ctx.beginPath(); ctx.arc(w * 0.85, h * 0.20, 95, 0, Math.PI * 2); ctx.fill();
+ctx.fillStyle = '#ff00ea';
+ctx.beginPath(); ctx.arc(w * 0.85, h * 0.20, 56, 0, Math.PI * 2); ctx.fill();
+const groundY = h - 180;
+// 1. Дальний план высоток
+const backWidth = 48;
+const backCount = Math.ceil(w / backWidth) + 1;
+for (let i = 0; i < backCount; i++) {
+const bx = i * backWidth;
+const bh = 180 + ((i * 97) % 240);
+const by = groundY - bh;
+ctx.fillStyle = '#090c24';
+ctx.fillRect(bx, by, backWidth - 2, bh);
+if (i % 2 === 0) {
+ctx.fillStyle = i % 4 === 0 ? '#00f3ff' : '#ff00ea';
+ctx.fillRect(bx + Math.floor(backWidth / 2), by - 35, 2, 35);
+}
+}
+// 2. Башня Шанхая "Восточная жемчужина" (справа от центра)
+const pearlX = Math.round(w * 0.69);
+ctx.fillStyle = '#11163d';
+ctx.fillRect(pearlX - 10, groundY - 340, 20, 340);
+ctx.fillStyle = '#00f3ff';
+ctx.fillRect(pearlX - 10, groundY - 340, 2, 340);
+ctx.fillRect(pearlX + 8, groundY - 340, 2, 340);
+ctx.fillStyle = '#ff00ea';
+ctx.fillRect(pearlX - 2, groundY - 430, 4, 90);
+ctx.fillStyle = '#ff00ea';
+ctx.beginPath(); ctx.arc(pearlX, groundY - 170, 28, 0, Math.PI * 2); ctx.fill();
+ctx.fillStyle = '#00f3ff';
+ctx.beginPath(); ctx.arc(pearlX, groundY - 295, 20, 0, Math.PI * 2); ctx.fill();
+ctx.fillStyle = '#ffffff';
+ctx.beginPath(); ctx.arc(pearlX, groundY - 295, 8, 0, Math.PI * 2); ctx.fill();
+// Шанхайский небоскрёб SWFC ("Открывашка")
+const swfcX = Math.round(w * 0.77);
+const swfcH = 390;
+ctx.fillStyle = '#0d1233';
+ctx.fillRect(swfcX, groundY - swfcH, 54, swfcH);
+ctx.fillStyle = '#00f3ff';
+ctx.fillRect(swfcX, groundY - swfcH, 3, swfcH);
+ctx.fillRect(swfcX + 51, groundY - swfcH, 3, swfcH);
+ctx.fillStyle = '#130b3b';
+ctx.fillRect(swfcX + 12, groundY - swfcH + 18, 30, 34);
+ctx.strokeStyle = '#ff00ea';
+ctx.lineWidth = 2;
+ctx.strokeRect(swfcX + 12, groundY - swfcH + 18, 30, 34);
+// 3. Ближний план небоскрёбов с окнами
+const bWidth = 68;
+const count = Math.ceil(w / bWidth) + 1;
+for (let i = 0; i < count; i++) {
+const bx = i * bWidth;
+const bh = 150 + ((i * 73) % 210);
+const by = groundY - bh;
+ctx.fillStyle = (i % 2 === 0) ? '#0a0f2b' : '#0f163d';
+ctx.fillRect(bx, by, bWidth - 4, bh);
+ctx.fillStyle = (i % 3 === 0) ? '#00f3ff' : '#ff00ea';
+ctx.fillRect(bx, by, 3, bh);
+ctx.fillStyle = '#38bdf8';
+for (let wy = by + 16; wy < groundY - 20; wy += 18) {
+for (let wx = bx + 12; wx < bx + bWidth - 16; wx += 14) {
+if ((wx + wy + i) % 3 !== 0) {
+ctx.fillRect(wx, wy, 6, 8);
+}
+}
+}
+}
+// 4. Большой неоновый билборд с фото сестры слева от героини
+const screenW = Math.min(310, Math.round(w * 0.25));
+const screenH = Math.round(screenW * 0.78);
+const screenX = Math.max(24, Math.round(w * 0.14));
+const screenY = Math.max(45, groundY - screenH - 75);
+ctx.fillStyle = '#070b20';
+ctx.fillRect(screenX - 10, screenY - 25, screenW + 20, groundY - (screenY - 25));
+ctx.fillStyle = '#ff00ea';
+ctx.fillRect(screenX - 10, screenY - 25, 3, groundY - (screenY - 25));
+ctx.fillStyle = '#00f3ff';
+ctx.fillRect(screenX + screenW + 7, screenY - 25, 3, groundY - (screenY - 25));
+if (billboardImg.complete && billboardImg.naturalWidth > 0) {
+ctx.save();
+ctx.imageSmoothingEnabled = true;
+ctx.drawImage(billboardImg, screenX, screenY, screenW, screenH);
+ctx.imageSmoothingEnabled = false;
+ctx.fillStyle = 'rgba(255, 0, 234, 0.08)';
+for (let sl = screenY; sl < screenY + screenH; sl += 4) {
+ctx.fillRect(screenX, sl, screenW, 1);
+}
+ctx.restore();
+}
+ctx.strokeStyle = '#00f3ff';
+ctx.lineWidth = 3;
+ctx.strokeRect(screenX - 4, screenY - 4, screenW + 8, screenH + 8);
+ctx.strokeStyle = '#ff00ea';
+ctx.lineWidth = 1.5;
+ctx.strokeRect(screenX - 8, screenY - 8, screenW + 16, screenH + 16);
+ctx.fillStyle = '#ff00ea';
+ctx.fillRect(screenX, screenY - 24, 118, 16);
+ctx.fillStyle = '#ffffff';
+ctx.font = 'bold 10px "Courier New", monospace';
+ctx.fillText('★ LIVE // 2040', screenX + 8, screenY - 12);
+// 5. Летающие машины
+for (let i = 0; i < hoverCars.length; i++) {
+const car = hoverCars[i];
+car.x += car.speed;
+if (car.x > w + 40) car.x = -40;
+if (car.x < -40) car.x = w + 40;
+ctx.fillStyle = car.color;
+ctx.fillRect(Math.round(car.x), car.y, 24, 6);
+ctx.fillStyle = '#ffffff';
+ctx.fillRect(Math.round(car.x) + (car.speed > 0 ? 18 : 2), car.y + 1, 4, 3);
+}
+ctx.fillStyle = '#070a1c';
+ctx.fillRect(0, groundY, w, 180);
+ctx.fillStyle = '#00f3ff';
+ctx.fillRect(0, groundY, w, 4);
+}
+function render() {
+requestAnimationFrame(render);
+const portalSlide = document.getElementById('cyberPortalSlide');
+if (!portalSlide || !portalSlide.classList.contains('active')) return;
+const w = canvas.width;
+const h = canvas.height;
+const t = Date.now() / 1000;
+if (state === 'intro' || state === 'warp' || state === 'cruise') {
+ctx.fillStyle = state === 'warp' ? 'rgba(5, 7, 20, 0.38)' : 'rgba(5, 7, 20, 0.78)';
+ctx.fillRect(0, 0, w, h);
+const steerX = state === 'cruise' ? (shipX - w / 2) * 0.45 : 0;
+const steerY = state === 'cruise' ? (shipY - h / 2) * 0.45 : 0;
+const cx = w / 2 - steerX;
+const cy = h / 2 - steerY;
+const speed = state === 'warp' ? warpSpeed : (state === 'cruise' ? 9.5 : 2.8);
+for (let i = 0; i < stars.length; i++) {
+const s = stars[i];
+s.z -= speed;
+if (s.z <= 1) {
+s.z = 1000;
+s.x = (Math.random() - 0.5) * 2000;
+s.y = (Math.random() - 0.5) * 2000;
+}
+const sx = cx + (s.x / s.z) * 320;
+const sy = cy + (s.y / s.z) * 320;
+const size = Math.max(1.5, Math.round((1 - s.z / 1000) * 4));
+ctx.fillStyle = s.color;
+if (state === 'warp' || state === 'cruise') {
+const trail = state === 'warp' ? 2.5 : 1.3;
+const prevZ = s.z + speed * trail;
+const px = cx + (s.x / prevZ) * 320;
+const py = cy + (s.y / prevZ) * 320;
+ctx.strokeStyle = s.color;
+ctx.lineWidth = size * 0.65;
+ctx.beginPath();
+ctx.moveTo(px, py);
+ctx.lineTo(sx, sy);
+ctx.stroke();
+} else {
+ctx.fillRect(Math.round(sx), Math.round(sy), size, size);
+}
+}
+if (state === 'cruise') {
+lightYears += 0.12;
+cosmosQueue.sort(function(a, b) { return b.z - a.z; });
+for (let i = cosmosQueue.length - 1; i >= 0; i--) {
+const obj = cosmosQueue[i];
+obj.z -= 4.2;
+if (obj.z <= 35) {
+cosmosQueue.splice(i, 1);
+spawnCosmicBody(1200 + Math.random() * 200);
+continue;
+}
+const perspective = 320 / obj.z;
+const sx = cx + obj.x * perspective;
+const sy = cy + obj.y * perspective;
+drawCosmicBody(obj, sx, sy, perspective);
+}
+ctx.fillStyle = '#00f3ff';
+ctx.font = 'bold 14px "Courier New", monospace';
+ctx.fillText('ДИСТАНЦИЯ: ' + lightYears.toFixed(1) + ' СВ. ЛЕТ', 24, 34);
+shipX += (pointerX - shipX) * 0.10;
+shipY += (pointerY - shipY) * 0.10;
+if (Math.random() < 0.65) {
+stardust.push({
+x: shipX - 28,
+y: shipY + (Math.random() - 0.5) * 8,
+vx: -2.8 - Math.random() * 2,
+vy: (Math.random() - 0.5) * 1.2,
+life: 28,
+color: Math.random() < 0.5 ? '#00f3ff' : '#ff00ea'
+});
+}
+for (let d = stardust.length - 1; d >= 0; d--) {
+const pt = stardust[d];
+pt.x += pt.vx;
+pt.y += pt.vy;
+pt.life--;
+ctx.fillStyle = pt.color;
+ctx.fillRect(Math.round(pt.x), Math.round(pt.y), 3, 3);
+if (pt.life <= 0) stardust.splice(d, 1);
+}
+drawPixelStarship(shipX, shipY + Math.sin(t * 3) * 5);
+}
+if (state === 'warp') {
+ctx.strokeStyle = 'rgba(0, 243, 255, 0.35)';
+ctx.lineWidth = 6;
+ctx.strokeRect(16, 16, w - 32, h - 32);
+}
+} else if (state === 'arrived') {
+drawCity2040(w, h);
+const heroScale = Math.max(7, Math.floor(h / 75));
+const heroX = Math.round(w / 2 - 7 * heroScale);
+const heroY = Math.round(h - 190 - 16 * heroScale);
+drawLargeHero(heroX, heroY, heroScale);
+}
+}
+requestAnimationFrame(render);
+})();
+
+
+
+        // Генератор воздушных пузырьков для темы "Лагуна"
+        (function createBubbles() {
+            const lagoon = document.getElementById('lagoonFx');
+            if (!lagoon) return;
+            for (let i = 0; i < 18; i++) {
+                const b = document.createElement('div');
+                b.className = 'bubble';
+                const size = Math.random() * 14 + 6; // размер от 6 до 20px
+                b.style.width = size + 'px';
+                b.style.height = size + 'px';
+                b.style.left = Math.random() * 100 + 'vw';
+                b.style.animationDuration = (Math.random() * 6 + 5) + 's';
+                b.style.animationDelay = (Math.random() * 6) + 's';
+                lagoon.appendChild(b);
+            }
+        })();
+
+                // Генератор стайки пиксельных рыбок для темы "Лагуна"
+        (function createPixelFish() {
+            const lagoon = document.getElementById('lagoonFx');
+            if (!lagoon) return;
+            const colors = ['#004d61', '#007791', '#0288d1', '#006064'];
+            for (let i = 0; i < 10; i++) {
+                const pf = document.createElement('div');
+                const goLeft = i % 2 === 0; // половина плывёт влево, половина вправо
+                pf.className = 'pixel-fish ' + (goLeft ? 'swim-left' : 'swim-right');
+                const color = colors[i % colors.length];
+                // Пиксельный силуэт рыбки через SVG
+                pf.innerHTML = `<svg width="28" height="16" viewBox="0 0 14 8" shape-rendering="crispEdges">
+                    <path fill="${color}" d="M4 2h5v1h2v1h1v1h-1v1H9v1H4V6H3V5H1v1H0V2h1v1h2V2h1z"/>
+                    <rect x="8" y="3" width="1" height="1" fill="#ffffff"/>
+                </svg>`;
+                pf.style.top = (15 + Math.random() * 70) + '%';
+                pf.style.animationDuration = (12 + Math.random() * 14) + 's';
+                pf.style.animationDelay = (Math.random() * 10) + 's';
+                pf.style.opacity = (0.45 + Math.random() * 0.35).toFixed(2);
+                lagoon.appendChild(pf);
+            }
+        })();
+
+                // Генератор парящих лепестков для темы "Лотос"
+        (function createLotusPetals() {
+            const lotusBox = document.getElementById('lotusFx');
+            if (!lotusBox) return;
+            for (let i = 0; i < 14; i++) {
+                const petal = document.createElement('div');
+                petal.className = 'lotus-petal';
+                const size = Math.random() * 10 + 10;
+                petal.style.width = size + 'px';
+                petal.style.height = (size * 1.4) + 'px';
+                petal.style.left = Math.random() * 100 + 'vw';
+                petal.style.animationDuration = (Math.random() * 8 + 8) + 's';
+                petal.style.animationDelay = (Math.random() * 8) + 's';
+                lotusBox.appendChild(petal);
+            }
+        })();
+
+                // Генератор снежинок для темы "Серый винил" (grey)
+        (function createSnowflakes() {
+            const greyBox = document.getElementById('greyFx');
+            if (!greyBox) return;
+            const symbols = ['❄', '❅', '❆', '•'];
+            for (let i = 0; i < 28; i++) {
+                const flake = document.createElement('div');
+                flake.className = 'snowflake';
+                flake.textContent = symbols[i % symbols.length];
+                flake.style.left = Math.random() * 100 + 'vw';
+                flake.style.fontSize = (Math.random() * 14 + 10) + 'px';
+                flake.style.opacity = (Math.random() * 0.5 + 0.3).toFixed(2);
+                flake.style.animationDuration = (Math.random() * 7 + 6) + 's';
+                flake.style.animationDelay = (Math.random() * 8) + 's';
+                greyBox.appendChild(flake);
+            }
+        })();
+
+                // Генератор цифровых помех (глитчей) и бликов для темы "Киберпанк"
+        (function createCyberGlitches() {
+            const cyberBox = document.getElementById('cyberFx');
+            if (!cyberBox) return;
+            for (let i = 0; i < 12; i++) {
+                const glitch = document.createElement('div');
+                glitch.className = 'cyber-glitch-bar';
+                glitch.style.top = (Math.random() * 95) + 'vh';
+                glitch.style.left = (Math.random() * 80) + 'vw';
+                glitch.style.width = (Math.random() * 180 + 60) + 'px';
+                glitch.style.height = (Math.random() * 4 + 2) + 'px';
+                glitch.style.animationDuration = (Math.random() * 4 + 3) + 's';
+                glitch.style.animationDelay = (Math.random() * 5) + 's';
+                cyberBox.appendChild(glitch);
+            }
+        })();
+
+                // Генератор золотых солнечных пылинок для темы "Жёлтый винил"
+        (function createSunDust() {
+            const yellowBox = document.getElementById('yellowFx');
+            if (!yellowBox) return;
+            for (let i = 0; i < 22; i++) {
+                const dust = document.createElement('div');
+                dust.className = 'sun-dust';
+                const size = Math.random() * 6 + 3;
+                dust.style.width = size + 'px';
+                dust.style.height = size + 'px';
+                dust.style.left = Math.random() * 100 + 'vw';
+                dust.style.top = Math.random() * 100 + 'vh';
+                dust.style.animationDuration = (Math.random() * 5 + 4) + 's';
+                dust.style.animationDelay = (Math.random() * 5) + 's';
+                yellowBox.appendChild(dust);
+            }
+        })();
+
+                       // ГОТОВАЯ БАЗА ВОПРОСОВ ДЛЯ ИГРЫ "БЫЛО / НЕ БЫЛО"
+        const nhieQuestions = [
+            {
+                question: "Было или не было: ты заснула «случайно» в самом непредвиденном месте?",
+                happened: true,
+                proofImg: "images/proof1.jpg",
+                rightReply: "В ТОЧКУ! Сон настигает внезапно 😴",
+                wrongReply: "АГА, ПОПАЛАСЬ! А вот и нет — смотри пруф! 😂",
+                caption: "Тот самый случай, когда сон победил без шансов!"
+            },
+            {
+                question: "Было или не было: ты читала рэп под дверью в ванной, пока Хеда не выходила оттуда?",
+                happened: true,
+                proofVideo: "images/proof2.mp4",
+                rightReply: "ДА-ДА! Легендарный фристайл у двери 🎤🔥",
+                wrongReply: "КАК ЭТО НЕ БЫЛО?! У меня есть видеозапись концерта! 😂",
+                caption: "Эксклюзивный лайв из-под двери ванной!"
+            },
+            {
+                question: "Было или не было: делая домашний уход, ты чуть 🤏🏻 ошиблась в упаковке и организации всего этого?",
+                happened: true,
+                proofImg: "images/proof3.jpg",
+                rightReply: "ЧЕСТНОСТЬ 100 УРОВНЯ! Бьюти-хаос во всей красе 🧴✨",
+                wrongReply: "ПОПАЛАСЬ! Вещественное доказательство уже здесь 📸",
+                caption: "Когда бьюти-рутина пошла немного не по плану!"
+            },
+            {
+                question: "Было или не было: ты соблазнительно кокетничала в постели? 😏😏",
+                happened: true,
+                proofVideo: "images/proof4.mp4",
+                rightReply: "НУ ПОЧТИ... Смотри, как это выглядело на самом деле 😂",
+                wrongReply: "А ВОТ И ПРУФ! Чистая грация и кокетство 10/10 👹😂",
+                caption: "Ожидание: модель. Реальность: домашний монстрик!"
+            },
+            {
+                question: "Было или не было: ты всегда была самой красивой, милой и невероятной? 💅🏻✨",
+                happened: true,
+                proofImg: "images/proof5.jpg",
+                rightReply: "АБСОЛЮТНАЯ ПРАВДА! Даже спорить не о чем 👑💖",
+                wrongReply: "НЕ СКРОМНИЧАЙ! Вот неопровержимое доказательство ✨",
+                caption: "Самая лучшая и невероятная — всегда и везде! 💛"
+            }
+        ];
+
+        let currentNhieIndex = 0;
+
+        function loadNhieQuestion() {
+            const q = nhieQuestions[currentNhieIndex];
+            if (!q) return;
+            document.getElementById('nhieProgress').textContent = `ВОПРОС ${currentNhieIndex + 1} ИЗ ${nhieQuestions.length}`;
+            document.getElementById('nhieQuestionText').textContent = q.question;
+            document.getElementById('nhieProofModal').classList.remove('active');
+        }
+
+                function checkNhieAnswer(userChoseHappened) {
+            const q = nhieQuestions[currentNhieIndex];
+            const isCorrect = (userChoseHappened === q.happened);
+
+            const badge = document.getElementById('nhieProofBadge');
+            badge.textContent = isCorrect ? q.rightReply : q.wrongReply;
+            badge.className = 'nhie-proof-badge ' + (isCorrect ? 'is-right' : 'is-caught');
+
+            const imgEl = document.getElementById('nhieProofImg');
+            const vidEl = document.getElementById('nhieProofVideo');
+
+            if (q.proofVideo) {
+                // Если для этого вопроса указано видео — прячем картинку и запускаем ролик!
+                imgEl.style.display = 'none';
+                vidEl.style.display = 'block';
+                vidEl.src = q.proofVideo;
+                vidEl.play().catch(() => {});
+            } else {
+                // Если обычное фото — ставим видео на паузу и показываем картинку
+                vidEl.pause();
+                vidEl.style.display = 'none';
+                imgEl.style.display = 'block';
+                imgEl.src = q.proofImg;
+            }
+
+            document.getElementById('nhieProofCaption').textContent = q.caption;
+
+            const nextBtn = document.getElementById('nhieNextBtn');
+            nextBtn.textContent = (currentNhieIndex < nhieQuestions.length - 1) ? "Следующий вопрос ➔" : "Завершить раунд ✨";
+
+            document.getElementById('nhieProofModal').classList.add('active');
+        }
+
+        function nextNhieQuestion() {
+            // Обязательно ставим видео на паузу при переходе к следующему вопросу!
+            const vidEl = document.getElementById('nhieProofVideo');
+            if (vidEl) vidEl.pause();
+
+            if (currentNhieIndex < nhieQuestions.length - 1) {
+                currentNhieIndex++;
+                loadNhieQuestion();
+            } else {
+                document.getElementById('nhieProofModal').classList.remove('active');
+                currentNhieIndex = 0;
+                loadNhieQuestion();
+                if (typeof nextSlide === 'function') nextSlide();
+            }
+        }
+
+        loadNhieQuestion();
+
+                // ==========================================
+        // 1. ПЕРЕКРАШЕННЫЙ 3D-ЦВЕТОК PURPLE RAIN (СПРАВА)
+        // ==========================================
+        (function initPurpleLily() {
+            const cv = document.getElementById('purpleLilyCanvas');
+            if (!cv) return;
+            const gl = cv.getContext('webgl', { antialias: true, alpha: false, preserveDrawingBuffer: true });
+            if (!gl) return;
+
+            const TAU = Math.PI * 2;
+            let _s = 20261110;
+            function rand() { _s = (_s * 1664525 + 1013904223) >>> 0; return _s / 4294967296; }
+            const rnd = (a, b) => a + rand() * (b - a);
+            const clamp = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x;
+            const smooth = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); };
+            const mix3 = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+            const norm = v => { const l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; };
+            const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+
+            const LIGHT = norm([-0.35, 0.55, 0.78]);
+            const PTS = [], HAIR = [], CONN = [], surfSamples = [];
+
+            function put(arr, p, c, v, seed, flag) {
+                arr.push(p[0], p[1], p[2], c[0], c[1], c[2], v[0], v[1], v[2], seed, flag);
+            }
+
+            function frame(center, axis) {
+                const Z = norm(axis);
+                let X = cross([0, 1, 0], Z);
+                if (Math.hypot(...X) < 1e-3) X =[1, 0, 0];
+                X = norm(X);
+                const Y = cross(Z, X);
+                return {
+                    pt: p => [center[0] + X[0] * p[0] + Y[0] * p[1] + Z[0] * p[2], center[1] + X[1] * p[0] + Y[1] * p[1] + Z[1] * p[2], center[2] + X[2] * p[0] + Y[2] * p[1] + Z[2] * p[2]],
+                    dir: p => [X[0] * p[0] + Y[0] * p[1] + Z[0] * p[2], X[1] * p[0] + Y[1] * p[1] + Z[1] * p[2], X[2] * p[0] + Y[2] * p[1] + Z[2] * p[2]]
+                };
+            }
+
+            function petalSurface(o) {
+                const N = 140, R = new Float32Array(N + 1), Zt = new Float32Array(N + 1), PH = new Float32Array(N + 1);
+                let r = 0.03 * o.L, z = 0;
+                for (let i = 0; i <= N; i++) {
+                    const u = i / N, ph = o.phi0 + o.a1 * u + o.a2 * u * u * u;
+                    R[i] = r; Zt[i] = z; PH[i] = ph;
+                    r += Math.sin(ph) * o.L / N; z += Math.cos(ph) * o.L / N;
+                }
+                const ca = Math.cos(o.az), sa = Math.sin(o.az);
+                const width = u => o.W * Math.pow(Math.sin(Math.PI * Math.pow(clamp(u, 0, 1), 0.78)), 0.72);
+                function pos(u, v) {
+                    const uc = clamp(u, 0, 1), f = uc * N, i = Math.min(N - 1, f | 0), t = f - i;
+                    const rr = R[i] + (R[i + 1] - R[i]) * t, zz = Zt[i] + (Zt[i + 1] - Zt[i]) * t, ph = PH[i] + (PH[i + 1] - PH[i]) * t;
+                    const w = width(uc), nr = -Math.cos(ph), nz = Math.sin(ph);
+                    const tw = o.tw * uc, ct = Math.cos(tw), st = Math.sin(tw);
+                    const off = w * (-o.k * v * v + o.ruf * Math.sin(uc * o.fr + o.ph + v * 1.3) * v * v * smooth(0.15, 0.6, uc) + o.ruf * 0.5 * Math.sin(uc * o.fr * 2.3 + o.ph * 2 - v * 2.0) * Math.abs(v) * v * v * uc - 0.10 * Math.exp(-(v * v) / 0.02));
+                    const sv = v * w, sideAmt = sv * ct - off * st, nAmt = sv * st + off * ct;
+                    const rad = rr + nr * nAmt, zloc = zz + nz * nAmt, tang = sideAmt + o.bend * uc * uc * o.L;
+                    return [ca * rad - sa * tang, sa * rad + ca * tang, zloc];
+                }
+                function inner(u) {
+                    const i = Math.round(clamp(u, 0, 1) * N), ph = PH[i];
+                    return [-Math.cos(ph) * ca, -Math.cos(ph) * sa, Math.sin(ph)];
+                }
+                return { pos, width, inner };
+            }
+
+            // ПЕРЕКРАШЕННАЯ ПАЛИТРА PURPLE RAIN (Фиолетовый, лавандовый, серебристо-сиреневый и индиго)
+            const C = {
+                crimson: [0.54, 0.14, 0.85],   // Глубокий фиолетовый (бывший малиновый)
+                pink: [0.78, 0.42, 0.98],      // Сияющий сиренево-лавандовый
+                pale: [0.95, 0.88, 1.0],       // Нежно-жемчужный край лепестка
+                deep: [0.24, 0.04, 0.45],      // Тёмно-чернильный индиго для крапинок
+                nectar: [0.65, 0.85, 1.0],     // Холодное голубовато-серебряное свечение в центре
+                backPink: [0.58, 0.36, 0.78],
+                backGreen: [0.35, 0.38, 0.65],
+                wiltY: [0.62, 0.48, 0.88],
+                wiltP: [0.48, 0.25, 0.72],
+                leafD: [0.12, 0.16, 0.36],     // Ночные сине-фиолетовые листья
+                leafL: [0.28, 0.36, 0.68],
+            };
+
+            function addPetal(fr, o, mode, nPts, nHair) {
+                const S = petalSurface(o), spots = [];
+                if (mode !== 'leaf') for (let i = 0; i < (mode === 'lily' ? 110 : 40); i++) spots.push([0.07 + 0.62 * Math.pow(rand(), 1.25), rnd(-0.8, 0.8), rnd(0.004, 0.011) * o.L]);
+                for (let i = 0; i < nPts; i++) {
+                    const u = Math.pow(rand(), 0.85), v = rnd(-1, 1), av = Math.abs(v);
+                    const P = S.pos(u, v), e = 0.004;
+                    const Pu = S.pos(u + e, v), Pv = S.pos(u, v + e);
+                    let nl = norm(cross([Pu[0] - P[0], Pu[1] - P[1], Pu[2] - P[2]], [Pv[0] - P[0], Pv[1] - P[1], Pv[2] - P[2]]));
+                    const ni = S.inner(u);
+                    if (nl[0] * ni[0] + nl[1] * ni[1] + nl[2] * ni[2] < 0) nl = [-nl[0], -nl[1], -nl[2]];
+                    let n = fr.dir(nl);
+                    const W = fr.pt(P);
+                    let front = n[2] > 0;
+                    if (!front) n = [-n[0], -n[1], -n[2]];
+                    let c;
+                    if (mode === 'leaf') {
+                        c = mix3(C.leafD, C.leafL, 0.25 + 0.5 * rand() * u);
+                        if (av < 0.06) c = mix3(c, C.leafL, 0.6);
+                    } else if (mode === 'wilt') {
+                        c = mix3(C.wiltY, C.wiltP, smooth(0.25, 0.9, av) * 0.8 + 0.15 * Math.sin(u * 9 + v * 3));
+                        c = mix3(c, C.pale, smooth(0.86, 1, av) * 0.8);
+                    } else if (front) {
+                        c = mix3(C.crimson, C.pink, smooth(0.3, 0.85, av));
+                        if (av < 0.12 && u > 0.25) c = mix3(c, C.deep, 0.35 * (1 - av / 0.12));
+                        c = mix3(c, C.pale, Math.max(smooth(0.8, 1.0, av), smooth(0.86, 1, u) * 0.6));
+                        const nect = (1 - smooth(0.12, 0.5, u)) * (1 - smooth(0.08, 0.3 + 0.2 * (1 - u), av));
+                        c = mix3(c, C.nectar, nect);
+                    } else {
+                        c = mix3(C.backPink, C.backGreen, (1 - smooth(0.0, 0.35, av)) * 0.75);
+                        c = mix3(c, C.pale, smooth(0.8, 1, av) * 0.7);
+                    }
+                    if (mode !== 'leaf' && (front || mode === 'wilt')) {
+                        const w = S.width(u);
+                        for (let s = 0; s < spots.length; s++) {
+                            const sp = spots[s], du = (u - sp[0]) * o.L, dv = (v - sp[1]) * w;
+                            if (du * du * 0.5 + dv * dv < sp[2] * sp[2]) { c = mix3(c, C.deep, mode === 'lily' ? 0.9 : 0.5); break; }
+                        }
+                    }
+                    const diff = Math.max(0, n[0] * LIGHT[0] + n[1] * LIGHT[1] + n[2] * LIGHT[2]);
+                    let sh = (0.36 + 0.8 * diff) * (0.55 + 0.45 * smooth(0, 0.3, u)) * (0.84 + 0.3 * rand());
+                    if (rand() < 0.04) sh *= 1.5;
+                    c = [Math.min(1, c[0] * sh), Math.min(1, c[1] * sh), Math.min(1, c[2] * sh)];
+                    put(PTS, W, c, [0, 0, 0], rand(), 0);
+                    if (i % 14 === 0) surfSamples.push(W);
+                }
+                for (let i = 0; i < nHair; i++) {
+                    const u = 0.06 + 0.94 * Math.pow(rand(), 0.8), v = rand() < 0.5 ? -1 : 1;
+                    const P = S.pos(u, v), Q = S.pos(Math.min(1.02, u + 0.03 * rnd(-1, 2)), v * 1.3);
+                    let d = norm([Q[0] - P[0], Q[1] - P[1], Q[2] - P[2]]);
+                    d = norm([d[0] + rnd(-.45, .45), d[1] + rnd(-.45, .45), d[2] + rnd(-.45, .45)]);
+                    const len = o.L * rnd(0.025, 0.075) * (rand() < 0.08 ? 2.2 : 1) * (mode === 'leaf' ? 0.6 : 1);
+                    const W = fr.pt(P), V = fr.dir(d).map(x => x * len);
+                    const base = mode === 'leaf' ? [0.4, 0.5, 0.8] : [0.85, 0.72, 1.0];
+                    const tip = [0.96, 0.92, 1.0];
+                    const seed = rand();
+                    put(HAIR, W, base, V, seed, 0);
+                    put(HAIR, W, tip, V, seed, 1);
+                }
+            }
+
+            function petalOpts(L, az, inner, droop) {
+                return { L: L * rnd(0.9, 1.06), W: L * (inner ? rnd(0.2, 0.235) : rnd(0.15, 0.18)), az, phi0: droop ? rnd(0.05, 0.25) : rnd(0.7, 0.9), a1: droop ? rnd(0.3, 0.7) : rnd(0.9, 1.25), a2: droop ? rnd(0.2, 1.2) : rnd(1.2, 2.3), tw: rnd(-1.0, 1.0), bend: rnd(-0.18, 0.18), k: rnd(0.22, 0.4), ruf: rnd(0.16, 0.3), fr: rnd(16, 26), ph: rnd(0, TAU) };
+            }
+
+            function addStamens(fr, L) {
+                const base = rnd(0, TAU);
+                for (let i = 0; i < 7; i++) {
+                    const pist = i === 6, a = pist ? rnd(0, TAU) : base + i * TAU / 6 + rnd(-.25, .25);
+                    const len = L * (pist ? 0.78 : rnd(0.55, 0.68)), spread = pist ? 0.12 : rnd(0.28, 0.42);
+                    const ca = Math.cos(a), sa = Math.sin(a);
+                    const at = t => { const r = spread * len * t * t, z = len * t * (1 - 0.15 * t); return [ca * r, sa * r, z]; };
+                    for (let k = 0; k < 420; k++) {
+const t = rand(), p = at(t), j = 0.007 * L;
+const c = pist ? [0.7, 0.8, 1.0] : mix3([0.75, 0.65, 1.0], [0.95, 0.85, 1.0], t);
+const sh = rnd(0.7, 1.15);
+put(PTS, fr.pt([p[0] + rnd(-j, j), p[1] + rnd(-j, j), p[2] + rnd(-j, j)]), c.map(x => Math.min(1, x * sh)), [0, 0, 0], rand(), 0);
+}
+const tip = at(1), t0 = at(0.96), ax = norm([tip[0] - t0[0], tip[1] - t0[1], tip[2] - t0[2]]);
+const side = norm(cross(ax, [ca, sa, 0.3]));
+for (let k = 0; k < (pist ? 140 : 340); k++) {
+const s = rnd(-1, 1), th = rnd(0, TAU), rr = (pist ? 0.022 : 0.02) * L * Math.sqrt(1 - s * s);
+const along = pist ? ax : side, o2 = cross(along, pist ? side : ax), hl = (pist ? 0.02 : 0.075) * L;
+const p = [0, 1, 2].map(q => tip[q] + along[q] * s * hl + (o2[q] * Math.cos(th) + (pist ? side[q] : ax[q]) * Math.sin(th)) * rr);
+const c = pist ? [0.6, 0.7, 1.0] : mix3([0.55, 0.35, 0.95], [0.9, 0.75, 1.0], rand());
+put(PTS, fr.pt(p), c, [0, 0, 0], rand(), 0);
+}
+}
+}
+function addLily(center, axis, L, opts = {}) {
+const fr = frame(center, axis), base = rnd(0, TAU), droop = !!opts.wilt;
+const n = opts.n || 12000;
+for (let k = 0; k < 2; k++) for (let i = 0; i < 3; i++) {
+const az = base + i * TAU / 3 + (k ? TAU / 6 : 0) + rnd(-.12, .12);
+addPetal(fr, petalOpts(L, az, k === 1, droop), droop ? 'wilt' : 'lily', k ? n : n * 0.8 | 0, droop ? 350 : 600);
+}
+if (!droop) addStamens(fr, L);
+}
+function addLeaf(origin, axis, az, L) {
+const fr = frame(origin, axis);
+addPetal(fr, { L, W: L * 0.13, az, phi0: rnd(0.9, 1.3), a1: rnd(0.2, 0.6), a2: rnd(0, 0.5), tw: rnd(-.5, .5), bend: rnd(-.1, .1), k: 0.5, ruf: 0.05, fr: 9, ph: rnd(0, TAU) }, 'leaf', 5000, 140);
+}
+function addBud(center, axis, L) {
+const fr = frame(center, axis);
+for (let i = 0; i < 7000; i++) {
+const s = rand(), th = rnd(0, TAU), rib = Math.cos(3 * th);
+const rad = 0.17 * L * Math.pow(Math.sin(Math.PI * Math.pow(s, 0.72)), 0.8) * (1 + 0.1 * rib);
+const p = fr.pt([rad * Math.cos(th), rad * Math.sin(th), s * L]);
+let n = fr.dir(norm([Math.cos(th), Math.sin(th), 0.25 - s * 0.5]));
+if (n[2] < 0) n = n.map(x => -x);
+let c = mix3([0.25, 0.2, 0.55], [0.75, 0.65, 0.98], smooth(0.05, 0.55, s));
+const sh = (0.3 + 0.8 * Math.max(0, n[0] * LIGHT[0] + n[1] * LIGHT[1] + n[2] * LIGHT[2])) * rnd(0.85, 1.15);
+put(PTS, p, c.map(x => Math.min(1, x * sh)), [0, 0, 0], rand(), 0);
+}
+}
+function addStem(a, ctrl, b, rad) {
+for (let i = 0; i < 3200; i++) {
+const t = rand(), m = 1 - t, th = rnd(0, TAU);
+const c = [0, 1, 2].map(q => m * m * a[q] + 2 * m * t * ctrl[q] + t * t * b[q]);
+const n = [Math.cos(th), 0, Math.sin(th)];
+const p = [c[0] + n[0] * rad, c[1], c[2] + n[2] * rad];
+const sh = (0.25 + 0.75 * Math.max(0, n[0] * LIGHT[0] + Math.abs(n[2]) * LIGHT[2])) * rnd(0.8, 1.15);
+put(PTS, p, [0.22 * sh, 0.18 * sh, 0.45 * sh], [0, 0, 0], rand(), 0);
+}
+}
+// Строим сцену цветка
+const root = [0.12, -2.5, -0.35];
+const F = [
+{ c: [-0.52, 0.80, 0.00], a: [-0.72, 0.28, 0.63], L: 1.15 },
+{ c: [0.52, 0.18, 0.28], a: [0.30, 0.02, 0.95], L: 1.2 },
+{ c: [-0.60, -0.85, 0.12], a: [-0.42, -0.5, 0.75], L: 1.18 },
+];
+const wilt = { c: [0.78, -0.8, -0.1], a: [0.22, -0.95, 0.2], L: 0.95 };
+const bud = { c: [0.34, 1.2, -0.3], a: [0.25, 0.95, 0.15], L: 0.72 };
+for (const f of [...F, wilt, bud]) {
+const ax = norm(f.a), back = [f.c[0] - ax[0] * 0.7, f.c[1] - ax[1] * 0.7 - 0.3, f.c[2] - ax[2] * 0.7];
+addStem(f.c, back, root, 0.032);
+}
+addLeaf([0.05, 0.75, -0.3], [0.2, 0.9, 0.3], 0.3, 0.9);
+addLeaf([0.1, -0.2, -0.3], [-0.1, 0.9, 0.3], 2.6, 0.85);
+addLeaf([0.2, -0.5, -0.35], [0.5, 0.7, 0.3], 0.0, 0.95);
+addBud(bud.c, bud.a, bud.L);
+addLily(wilt.c, wilt.a, wilt.L, { wilt: true, n: 7500 });
+for (const f of F) addLily(f.c, f.a, f.L);
+const bins = new Map(), bh = 0.022;
+surfSamples.forEach((p, i) => { const k = Math.floor(p[1] / bh); if (!bins.has(k)) bins.set(k, []); bins.get(k).push(i); });
+let made = 0, guard = 0;
+while (made < 4500 && guard++ < 150000) {
+const a = surfSamples[rand() * surfSamples.length | 0];
+const row = bins.get(Math.floor(a[1] / bh) + (rand() * 3 | 0) - 1);
+if (!row) continue;
+const b = surfSamples[row[rand() * row.length | 0]], dx = Math.abs(a[0] - b[0]);
+if (dx < 0.25 || dx > 1.3) continue;
+const z = Math.min(a[2], b[2]) - rnd(0.2, 0.5), g = rnd(0.3, 0.9);
+const col = [g * 0.85, g * 0.78, g];
+put(CONN, [a[0], a[1], z], col, [0, 0, 0], rand(), 0);
+put(CONN, [b[0], b[1], z], col, [0, 0, 0], rand(), 0);
+made++;
+}
+// Обрати внимание: q.x + 1.15 сдвигает цветок в правую часть экрана!
+const VS = ` attribute vec3 aPos, aCol, aVec; attribute vec2 aSF; uniform mat3 uR; uniform float uT, uF, uAsp, uPs, uAlpha, uBias, uHair; varying vec4 vC; vec3 flow(vec3 p, float t){ return vec3( sin(p.y*1.9 + t*0.55) + 0.6*sin(p.z*3.1 + p.x*1.3 + t*0.37), sin(p.x*2.2 + t*0.47 + 1.7) + 0.6*sin(p.z*2.7 - t*0.41 + p.y*0.9), sin(p.x*2.9 + p.y*1.1 + t*0.43) + 0.6*sin(p.y*2.5 - t*0.52)); } void main(){ float s = aSF.x, tip = aSF.y; vec3 p = aPos; p += 0.045 * flow(p, uT); p += 0.012 * flow(p*3.7 + 4.0, uT*1.9); p += 0.0035 * vec3(sin(uT*2.3 + s*90.0), cos(uT*2.9 + s*70.0), sin(uT*1.7 + s*50.0)); vec3 hv = aVec * uHair * (0.7 + 0.5*sin(uT*1.4 + s*40.0)); hv += length(aVec) * 0.4 * vec3(sin(uT*2.1 + s*61.0), cos(uT*1.7 + s*47.0), sin(uT*1.3 + s*29.0)); p += tip * hv; vec3 q = uR * p; float w = 6.0 - q.z; gl_Position = vec4((q.x + 1.95)*uF/uAsp, (q.y + 0.08)*uF, (-q.z*0.15 - uBias)*w, w); gl_PointSize = uPs * 6.0 / w; vC = vec4(aCol, uAlpha * (1.0 - 0.45*tip)); }`;
+const FS = `precision mediump float; varying vec4 vC; void main(){ gl_FragColor = vC; }`;
+function sh(type, src) {
+const s = gl.createShader(type);
+gl.shaderSource(s, src); gl.compileShader(s);
+return s;
+}
+const prog = gl.createProgram();
+gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS));
+gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
+gl.linkProgram(prog); gl.useProgram(prog);
+const loc = {}; for (const n of ['aPos', 'aCol', 'aVec', 'aSF']) loc[n] = gl.getAttribLocation(prog, n);
+const U = {}; for (const n of ['uR', 'uT', 'uF', 'uAsp', 'uPs', 'uAlpha', 'uBias', 'uHair']) U[n] = gl.getUniformLocation(prog, n);
+function buf(arr) { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(arr), gl.STATIC_DRAW); return { b, n: arr.length / 11 }; }
+const B = { pts: buf(PTS), hair: buf(HAIR), conn: buf(CONN) };
+function bind(o) {
+gl.bindBuffer(gl.ARRAY_BUFFER, o.b); const S = 44;
+gl.enableVertexAttribArray(loc.aPos); gl.vertexAttribPointer(loc.aPos, 3, gl.FLOAT, false, S, 0);
+gl.enableVertexAttribArray(loc.aCol); gl.vertexAttribPointer(loc.aCol, 3, gl.FLOAT, false, S, 12);
+gl.enableVertexAttribArray(loc.aVec); gl.vertexAttribPointer(loc.aVec, 3, gl.FLOAT, false, S, 24);
+gl.enableVertexAttribArray(loc.aSF); gl.vertexAttribPointer(loc.aSF, 2, gl.FLOAT, false, S, 36);
+}
+let W, H, DPR;
+function resize() {
+DPR = Math.min(window.devicePixelRatio || 1, 2);
+W = innerWidth; H = innerHeight; cv.width = W * DPR; cv.height = H * DPR;
+gl.viewport(0, 0, cv.width, cv.height);
+}
+addEventListener('resize', resize); resize();
+const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
+addEventListener('pointermove', e => { mouse.tx = e.clientX / W * 2 - 1; mouse.ty = e.clientY / H * 2 - 1; });
+let t = 0, last = performance.now();
+function frameLoop(now) {
+requestAnimationFrame(frameLoop);
+if (!document.body.classList.contains('theme-purple-rain')) return; // Спит на других слайдах!
+const dt = Math.min(0.05, (now - last) / 1000); last = now; t += dt;
+mouse.x += (mouse.tx - mouse.x) * 0.05; mouse.y += (mouse.ty - mouse.y) * 0.05;
+const ay = Math.sin(t * 0.23) * 0.10 + mouse.x * 0.28, ax = Math.sin(t * 0.17 + 1) * 0.04 + mouse.y * 0.16;
+const cy = Math.cos(ay), sy = Math.sin(ay), cx = Math.cos(ax), sx = Math.sin(ax);
+const R = [cy, sx * sy, -cx * sy, 0, cx, sx, sy, -sx * cy, cx * cy];
+const asp = cv.width / cv.height;
+gl.depthMask(true);
+gl.clearColor(0, 0, 0, 1);
+gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
+gl.uniformMatrix3fv(U.uR, false, R);
+gl.uniform1f(U.uT, t); gl.uniform1f(U.uAsp, asp);
+gl.uniform1f(U.uF, Math.min(6 / 1.55, 6 * asp / 1.80));
+gl.uniform1f(U.uPs, Math.max(1.6, Math.min(cv.height, cv.width * 1.2) / 900 * 2.4));
+gl.uniform1f(U.uHair, 1.0 + 0.45 * Math.sin(t * 0.55));
+gl.disable(gl.BLEND); gl.depthMask(true);
+gl.uniform1f(U.uAlpha, 1); gl.uniform1f(U.uBias, 0);
+bind(B.pts); gl.drawArrays(gl.POINTS, 0, B.pts.n);
+gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
+gl.uniform1f(U.uAlpha, 0.2); bind(B.conn); gl.drawArrays(gl.LINES, 0, B.conn.n);
+gl.uniform1f(U.uAlpha, 0.7); gl.uniform1f(U.uBias, 0.004); bind(B.hair); gl.drawArrays(gl.LINES, 0, B.hair.n);
+}
+requestAnimationFrame(frameLoop);
+})();
+
+
+               // ==========================================
+        // 2. РАЗНООБРАЗНЫЕ МЕЛКИЕ КАПЛИ ДОЖДЯ (КРУГЛЫЕ + СТЕКАЮЩИЕ С МИКРО-СЛЕДОМ)
+        // ==========================================
+        (function initRainOnGlass() {
+            const canvas = document.getElementById('rainGlassCanvas');
+            if (!canvas) return;
+            const gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true });
+            if (!gl) return;
+
+            const VS = `
+                attribute vec2 aPos;
+                varying vec2 vUv;
+                void main() {
+                    vUv = aPos * 0.5 + 0.5;
+                    gl_Position = vec4(aPos, 0.0, 1.0);
+                }
+            `;
+
+            const FS = `
+                precision highp float;
+                varying vec2 vUv;
+                uniform float uTime;
+                uniform vec2 uRes;
+
+                vec3 N13(float p) {
+                    vec3 p3 = fract(vec3(p) * vec3(.1031, .11369, .13787));
+                    p3 += dot(p3, p3.yzx + 19.19);
+                    return fract(vec3((p3.x + p3.y)*p3.z, (p3.x+p3.z)*p3.y, (p3.y+p3.z)*p3.x));
+                }
+
+                float N(float t) {
+                    return fract(sin(t * 12345.564) * 7658.76);
+                }
+
+                // Неравномерное движение: капля сначала висит круглой, потом срывается и стекает
+                float Saw(float b, float t) {
+                    return smoothstep(0., b, t) * smoothstep(1., b, t);
+                }
+
+                // Слой живых капель разного размера: от круглых до стекающих с прерывистыми бусинками-следами
+                vec2 DropLayer(vec2 uv, float t, float scale) {
+                    vec2 UV = uv;
+                    uv.y += t * 0.42;
+                    vec2 grid = vec2(12.0, 4.5) * scale;
+                    vec2 id = floor(uv * grid);
+
+                    float colShift = N(id.x * 13.7);
+                    uv.y += colShift;
+
+                    id = floor(uv * grid);
+                    vec3 n = N13(id.x * 41.2 + id.y * 1973.1);
+
+                    // Оставляем примерно 18% ячеек — капли редкие и не забивают экран
+                    if (n.y > 0.18) return vec2(0.0);
+
+                    vec2 st = fract(uv * grid) - vec2(0.5, 0.0);
+
+                    // Случайный размер каждой конкретной капли (от крошечной до средней)
+                    float dropSize = mix(0.55, 1.25, fract(n.x * 17.3));
+
+                    float x = (n.x - 0.5) * 0.65;
+                    float wiggle = sin(UV.y * 28.0 + n.z * 6.28) * 0.08 * (n.z - 0.5);
+                    x += wiggle;
+
+                    float ti = fract(t * (0.55 + n.z * 0.45) + n.z);
+                    // Капля долго наливается на месте и плавно съезжает вниз
+                    float slide = smoothstep(0.35, 0.98, ti);
+                    float y = (1.0 - slide) * 0.78 + 0.12;
+                    vec2 p = vec2(x, y);
+
+                    // Выравниваем пропорции ячейки, чтобы головка капли была округлой, а не «червяком»
+                    vec2 aspect = vec2(1.0, grid.x / grid.y);
+                    float d = length((st - p) * aspect);
+                    float mainDrop = smoothstep(0.16 * dropSize, 0.02 * dropSize, d);
+
+                    // Прерывистый след из крошечных остаточных капелек позади (вместо сплошной длинной полосы!)
+                    float trailMask = smoothstep(y, y + 0.38 * slide, st.y) * smoothstep(y + 0.42 * slide, y + 0.1, st.y);
+                    float cd = abs(st.x - x);
+                    float inTrack = smoothstep(0.045 * dropSize, 0.0, cd);
+
+                    // Дробим след на отдельные маленькие круглые капельки-бусинки
+                    float beadY = fract(st.y * 14.0 + n.x * 5.0) - 0.5;
+                    float beadD = length(vec2(cd * 18.0, beadY));
+                    float beads = smoothstep(0.38 * dropSize, 0.05, beadD) * trailMask * inTrack * 0.75;
+
+                    float m = mainDrop + beads;
+                    return vec2(m, trailMask * inTrack * 0.3);
+                }
+
+                // Много мелких неподвижных круглых капелек конденсата разного диаметра
+                float StaticDrops(vec2 uv, float t) {
+                    uv *= 48.0;
+                    vec2 id = floor(uv);
+                    uv = fract(uv) - 0.5;
+                    vec3 n = N13(id.x * 107.45 + id.y * 3543.654);
+
+                    // Показываем ~22% микро-капель, чтобы были видны аккуратные точки и кружочки
+                    if (n.z > 0.22) return 0.0;
+
+                    vec2 p = (n.xy - 0.5) * 0.65;
+                    float r = mix(0.08, 0.24, fract(n.x * 31.7));
+                    float d = length(uv - p);
+                    float fade = Saw(0.05, fract(t * 0.35 + n.z));
+                    return smoothstep(r, r * 0.15, d) * fade * 0.85;
+                }
+
+                vec2 Drops(vec2 uv, float t) {
+                    float s1 = StaticDrops(uv, t);
+                    float s2 = StaticDrops(uv * 1.65 + vec2(2.3, 5.1), t * 0.8) * 0.7;
+                    vec2 m1 = DropLayer(uv, t, 1.0);
+                    vec2 m2 = DropLayer(uv + vec2(3.7, 1.4), t * 0.82, 1.35) * 0.75;
+
+                    float c = s1 + s2 + m1.x + m2.x;
+                    c = smoothstep(0.12, 0.9, c);
+                    return vec2(c, max(m1.y, m2.y));
+                }
+
+                void main() {
+                    vec2 uv = (gl_FragCoord.xy - 0.5 * uRes.xy) / uRes.y;
+                    float t = uTime * 0.22;
+
+                    vec2 e = vec2(0.0009, 0.0);
+                    vec2 d0 = Drops(uv, t);
+                    float cx = d0.x;
+                    float rx = Drops(uv + e, t).x;
+                    float ux = Drops(uv + e.yx, t).x;
+                    vec2 normal = vec2(rx - cx, ux - cx);
+
+                    float dropMask = smoothstep(0.05, 0.35, cx);
+
+                    // Объёмный стеклянный блик: тёмный верхний край и яркая светящаяся точка снизу капли
+                    float lightTop = clamp(-normal.y * 5.5 + normal.x * 2.5, 0.0, 1.0);
+                    float lightBottom = clamp(normal.y * 7.5 - normal.x * 3.0, 0.0, 1.0);
+                    float rim = smoothstep(0.015, 0.08, length(normal)) * (1.0 - smoothstep(0.08, 0.22, length(normal)));
+
+                    vec3 glassColor = vec3(0.20, 0.08, 0.35) * lightTop * dropMask * 0.45;
+                    glassColor += vec3(1.0, 0.96, 1.0) * (lightBottom * 0.75 + rim * 0.35) * dropMask;
+
+                    float alpha = clamp(dropMask * 0.28 + lightBottom * 0.35 + d0.y * 0.05, 0.0, 0.42);
+                    gl_FragColor = vec4(glassColor, alpha);
+                }
+            `;
+
+            function compile(type, src) {
+                const s = gl.createShader(type);
+                gl.shaderSource(s, src);
+                gl.compileShader(s);
+                return s;
+            }
+
+            const prog = gl.createProgram();
+            gl.attachShader(prog, compile(gl.VERTEX_SHADER, VS));
+            gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FS));
+            gl.linkProgram(prog);
+            gl.useProgram(prog);
+
+            const buf = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]), gl.STATIC_DRAW);
+
+            const aPos = gl.getAttribLocation(prog, 'aPos');
+            gl.enableVertexAttribArray(aPos);
+            gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+
+            const uTime = gl.getUniformLocation(prog, 'uTime');
+            const uRes = gl.getUniformLocation(prog, 'uRes');
+
+            function resize() {
+                const dpr = Math.min(window.devicePixelRatio || 1, 1);
+                canvas.width = window.innerWidth * dpr;
+                canvas.height = window.innerHeight * dpr;
+                gl.viewport(0, 0, canvas.width, canvas.height);
+            }
+            window.addEventListener('resize', resize);
+            resize();
+
+            let start = performance.now();
+            function render(now) {
+                requestAnimationFrame(render);
+                if (!document.body.classList.contains('theme-purple-rain')) return;
+
+                const t = (now - start) / 1000;
+                gl.clearColor(0, 0, 0, 0);
+                gl.clear(gl.COLOR_BUFFER_BIT);
+                gl.uniform1f(uTime, t);
+                gl.uniform2f(uRes, canvas.width, canvas.height);
+                gl.drawArrays(gl.TRIANGLES, 0, 6);
+            }
+            requestAnimationFrame(render);
+        })();
+
+                                // ==========================================
+        // ГЛОБАЛЬНЫЙ ГЕНЕРАТОР ПЕРСОНАЖА makeHero + КОНСТРУКТОР
+        // ==========================================
+        window.playerLook = window.playerLook || {
+            style: 'long',
+            hair: '#4a2c20',
+            eyes: '#38bdf8',
+            top: '#f472b6',
+            jeans: '#3b5998',
+            skin: '#ffe0bd'
+        };
+
+        // Кэш готового спрайта, чтобы игры 2040 и платформер отрисовывали его мгновенно (60 FPS)
+        window.cachedHeroCanvas = null;
+
+        window.makeHero = function(o, scale = 4) {
+            const W = 36, H = 52, OFF = 2;
+            const hair = o.hair || '#4a2c20';
+            const eyes = o.eyes || '#38bdf8';
+            const top = o.top || '#f472b6';
+            const jeans = o.jeans || o.bottom || '#3b5998';
+            const skin = o.skin || '#ffe0bd';
+            const long = (o.style || o.hairStyle) === 'long';
+            const buf = new Array(W * H).fill(null);
+
+            const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+            const mix = (a, b, t) => {
+                const A = hex(a), B = hex(b);
+                return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join('');
+            };
+            const lite = c => mix(c, '#ffffff', 0.3);
+            const dark = c => mix(c, '#1b0b30', 0.33);
+
+            const set = (x, y, c, m = 'fix') => {
+                x += OFF; y += OFF;
+                if (x >= 0 && y >= 0 && x < W && y < H) buf[y * W + x] = { c, m };
+            };
+            const rect = (x1, y1, x2, y2, c, m) => {
+                for (let y = y1; y <= y2; y++) for (let x = x1; x <= x2; x++) set(x, y, c, m);
+            };
+            const ell = (cx, cy, rx, ry, c, m, f = () => true) => {
+                for (let y = Math.floor(cy - ry); y <= Math.ceil(cy + ry); y++)
+                    for (let x = Math.floor(cx - rx); x <= Math.ceil(cx + rx); x++) {
+                        const dx = (x - cx) / rx, dy = (y - cy) / ry;
+                        if (dx * dx + dy * dy <= 1 && f(x, y)) set(x, y, c, m);
+                    }
+            };
+
+            // 1. Волосы сзади
+            ell(15.5, 13, 10.2, 10.5, hair, 'hair');
+            if (long) { rect(6, 14, 25, 30, hair, 'hair'); rect(8, 31, 23, 32, hair, 'hair'); }
+            else      { rect(6, 14, 25, 21, hair, 'hair'); rect(7, 22, 24, 22, hair, 'hair'); }
+
+            // 2. Шея, тело
+            rect(14, 22, 17, 23, skin, 'skin');
+            rect(11, 24, 20, 33, top, 'top');
+            rect(14, 24, 17, 24, skin, 'skin');
+            rect(9, 25, 10, 27, top, 'top');
+            rect(21, 25, 22, 27, top, 'top');
+            rect(9, 28, 10, 33, skin, 'skin');
+            rect(21, 28, 22, 33, skin, 'skin');
+            rect(11, 34, 20, 37, jeans, 'jeans');
+            rect(11, 34, 20, 34, dark(jeans), 'fix');
+            rect(10, 38, 14, 45, jeans, 'jeans');
+            rect(17, 38, 21, 45, jeans, 'jeans');
+            rect(9, 46, 14, 47, '#f6f4fb', 'shoe');
+            rect(17, 46, 22, 47, '#f6f4fb', 'shoe');
+
+            // 3. Голова
+            ell(15.5, 13, 8, 8.5, skin, 'skin');
+
+            // 4. Волосы спереди
+            ell(15.5, 12.5, 9.8, 9.5, hair, 'hair',
+                (x, y) => y <= 9 || (y === 10 && (x <= 12 || x >= 19)) || (y === 11 && (x <= 10 || x >= 21)));
+            const L = long ? 28 : 21;
+            rect(7, 12, 9, L, hair, 'hair');
+            rect(22, 12, 24, L, hair, 'hair');
+
+            // 5. Лицо
+            const lash = '#2a1630';
+            const brow = mix(hair, lash, 0.45);
+            const blush = mix(skin, '#ff5f8d', 0.5);
+            const mouth = mix(skin, '#c2415d', 0.65);
+            const drawEye = (x0, hx) => {
+                for (let x = x0; x < x0 + 3; x++) {
+                    set(x, 13, lash);
+                    set(x, 14, dark(eyes));
+                    set(x, 15, eyes);
+                    set(x, 16, lite(eyes));
+                }
+                set(hx, 14, '#ffffff');
+                set(hx + 1, 15, '#ffffff');
+            };
+            drawEye(11, 11);
+            drawEye(18, 18);
+            set(10, 13, lash); set(21, 13, lash);
+            rect(11, 12, 12, 12, brow); rect(19, 12, 20, 12, brow);
+            set(10, 17, blush); set(11, 17, blush);
+            set(20, 17, blush); set(21, 17, blush);
+            set(16, 17, mix(skin, '#7a3b4a', 0.2));
+            set(15, 19, mouth); set(16, 19, mouth);
+            rect(9, 5, 13, 5, lite(lite(hair)));
+            set(8, 6, lite(lite(hair)));
+
+            // 6. Авто-тени и света
+            const at = (x, y) => (x < 0 || y < 0 || x >= W || y >= H) ? null : buf[y * W + x];
+            const diff = (n, p) => !n || n.m !== p.m;
+            const shaded = buf.slice();
+            for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+                const p = at(x, y);
+                if (!p || p.m === 'fix') continue;
+                const up = at(x, y - 1), dn = at(x, y + 1), lf = at(x - 1, y), rt = at(x + 1, y);
+                let c = p.c;
+                if (p.m === 'skin' && up && up.m === 'hair') c = dark(c);
+                else if (diff(dn, p) || !rt) c = dark(c);
+                else if (!up || !lf) c = lite(c);
+                shaded[y * W + x] = { c, m: p.m };
+            }
+
+            // 7. Цветная обводка
+            const fin = shaded.slice();
+            for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+                if (shaded[y * W + x]) continue;
+                const ns = [[0, -1], [0, 1], [-1, 0], [1, 0]]
+                    .map(([dx, dy]) => (x + dx < 0 || y + dy < 0 || x + dx >= W || y + dy >= H) ? null : shaded[(y + dy) * W + x + dx])
+                    .filter(Boolean);
+                if (ns.length) fin[y * W + x] = { c: mix(dark(ns[0].c), '#1b0b30', 0.35) };
+            }
+
+            // 8. Вывод на canvas
+            const cv = document.createElement('canvas');
+            cv.width = W; cv.height = H;
+            const ctx = cv.getContext('2d');
+            ctx.fillStyle = 'rgba(70,30,110,0.25)';
+            ctx.fillRect(8, 51, 19, 1);
+            fin.forEach((p, i) => { if (p) { ctx.fillStyle = p.c; ctx.fillRect(i % W, (i / W) | 0, 1, 1); } });
+            cv.style.cssText = `width:${W * scale}px;height:${H * scale}px;image-rendering:pixelated`;
+            return cv;
+        };
+
+        // Функция обновления превью и кэша героя при каждом выборе
+        window.updateHeroEverywhere = function() {
+            window.cachedHeroCanvas = window.makeHero(window.playerLook, 1);
+            const previewBox = document.getElementById('heroPreview');
+            if (previewBox) {
+                previewBox.replaceChildren(window.makeHero(window.playerLook, 4));
+            }
+        };
+
+        (function initAvatarCreator() {
+            const palettes = {
+                hair:   ['#4a2c20', '#18181b', '#facc15', '#ff7eb6', '#a855f7', '#38bdf8', '#ea580c'],
+                eyes:   ['#38bdf8', '#10b981', '#78350f', '#a855f7', '#ec4899', '#1e293b'],
+                top:    ['#f472b6', '#ffffff', '#1e293b', '#c084fc', '#60a5fa', '#fde047', '#fb7185'],
+                bottom: ['#3b5998', '#1e293b', '#93c5fd', '#64748b', '#f5d0fe', '#d6d3d1'],
+                skin:   ['#ffe0bd', '#ffcdb2', '#f1c27d', '#e0ac69', '#c68642']
+            };
+
+            Object.keys(palettes).forEach(part => {
+                const container = document.getElementById('swatches-' + part);
+                if (!container) return;
+                container.innerHTML = '';
+
+                palettes[part].forEach(color => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    const currentVal = (part === 'bottom') ? window.playerLook.jeans : window.playerLook[part];
+                    btn.className = 'color-swatch' + (currentVal === color ? ' active' : '');
+                    btn.style.backgroundColor = color;
+                    btn.onclick = () => {
+                        if (part === 'bottom') window.playerLook.jeans = color;
+                        else window.playerLook[part] = color;
+
+                        container.querySelectorAll('.color-swatch').forEach(b => b.classList.remove('active'));
+                        btn.classList.add('active');
+                        window.updateHeroEverywhere();
+                    };
+                    container.appendChild(btn);
+                });
+            });
+
+            window.setHairStyle = function(style) {
+                window.playerLook.style = style;
+                const btnLong = document.getElementById('hairStyle-long');
+                const btnBob = document.getElementById('hairStyle-bob');
+                if (btnLong) btnLong.classList.toggle('active', style === 'long');
+                if (btnBob) btnBob.classList.toggle('active', style === 'bob');
+                window.updateHeroEverywhere();
+            };
+
+            window.confirmAvatarAndNext = function() {
+                window.updateHeroEverywhere();
+                if (typeof nextSlide === 'function') nextSlide();
+            };
+
+            // Первичная отрисовка при загрузке
+            window.updateHeroEverywhere();
+        })();
+
+                // Автопауза видео на неактивных слайдах, чтобы ничего не тормозило
+        setInterval(() => {
+            document.querySelectorAll('.custom-vinyl-video').forEach(vid => {
+                const parentSlide = vid.closest('.slide');
+                if (parentSlide && parentSlide.classList.contains('active')) {
+                    if (vid.paused) vid.play().catch(() => {});
+                } else {
+                    if (!vid.paused) vid.pause();
+                }
+            });
+        }, 400);
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,2226 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Montserrat', sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background: radial-gradient(circle at top left, #ffe4ec, #ffb6c1 55%, #f48fb1 100%);
+    color: #4a1525;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    transition: background 0.6s ease;
+}
+
+body.theme-gta {
+    background: url('images/gta_bg.jpg') center/cover no-repeat !important;
+}
+body.theme-aqua {
+    background: radial-gradient(circle at top, #e0f7fa, #80deea 55%, #26c6da 100%) !important;
+    color: #004d40;
+}
+
+.corner-decor {
+    position: fixed;
+    width: 320px;
+    height: auto;
+    pointer-events: none;
+    z-index: 2;
+    mix-blend-mode: multiply;
+    filter: contrast(1.12) brightness(1.04);
+    animation: gentleSway 5s ease-in-out infinite alternate;
+}
+.decor-tl { top: -40px; left: -50px; transform: rotate(25deg); }
+.decor-tr { top: -20px; right: -60px; width: 290px; transform: rotate(-35deg); }
+.decor-bl { bottom: -30px; left: -50px; width: 300px; transform: rotate(45deg); }
+.decor-br { bottom: -30px; right: -55px; width: 310px; transform: rotate(-25deg); }
+
+body.theme-gta .corner-decor { display: none !important; }
+
+@keyframes gentleSway {
+    0% { transform: scale(1) translateY(0px); }
+    100% { transform: scale(1.04) translateY(-6px); }
+}
+
+.progress-container {
+    display: flex;
+    gap: 6px;
+    padding: 15px 20px 5px;
+    z-index: 10;
+}
+.progress-bar {
+    flex: 1;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.45);
+    border-radius: 3px;
+}
+.progress-bar.active {
+    background: #ffffff;
+    box-shadow: 0 0 8px rgba(255,255,255,0.8);
+}
+
+.slides-wrapper {
+    flex: 1;
+    position: relative;
+    width: 100%;
+    max-width: 820px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 20px;
+    z-index: 10;
+}
+
+.slide {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    width: 100%;
+}
+.slide.active { display: flex; }
+
+h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+p { font-size: 15px; line-height: 1.5; margin-bottom: 16px; }
+
+/* Винил и игла */
+.vinyl-stage {
+    position: relative;
+    width: 420px;
+    max-width: 90vw;
+    height: 400px;
+    max-height: 85vw;
+    margin: 5px auto 15px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 15;
+}
+.vinyl-disc {
+    width: 370px;
+    max-width: 80vw;
+    height: 370px;
+    max-height: 80vw;
+    border-radius: 50%;
+    border: 4px solid #181818;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: spinVinyl 24s linear infinite;
+    animation-play-state: paused;
+}
+.vinyl-disc.playing { animation-play-state: running; }
+
+.vinyl-pink {
+    background: 
+        repeating-radial-gradient(rgba(0, 0, 0, 0.25) 0, rgba(0, 0, 0, 0.25) 2px, transparent 3px, transparent 5px),
+        linear-gradient(135deg, rgba(255,255,255,0.2) 0%, transparent 45%, rgba(0,0,0,0.25) 100%),
+        url('images/sister.jpg') center/cover no-repeat;
+    filter: contrast(1.15) saturate(1.25) brightness(1.04) sepia(0.12);
+}
+.vinyl-aqua {
+    background: 
+        repeating-radial-gradient(rgba(0, 77, 64, 0.3) 0, rgba(0, 77, 64, 0.3) 2px, transparent 3px, transparent 5px),
+        radial-gradient(circle, #b2ebf2 0%, #26c6da 50%, #00838f 100%);
+}
+
+.vinyl-center {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #1a1a1a 60%, #0d0d0d 100%);
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.vinyl-center::after {
+    content: "";
+    width: 12px;
+    height: 12px;
+    background: #fff;
+    border-radius: 50%;
+}
+
+@keyframes spinVinyl {
+    0% { transform:rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.tonearm {
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+    width: 100px;
+    height: 240px;
+    transform-origin: 75px 210px;
+    transform: rotate(28deg);
+    transition: transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 16;
+    pointer-events: none;
+}
+.tonearm.active { transform: rotate(-18deg); }
+.tonearm-base {
+    position: absolute; bottom: 8px; right: 8px; width: 44px; height: 44px;
+    border-radius: 50%; background: radial-gradient(circle, #f5f5f5 30%, #bdbdbd 85%, #757575 100%);
+    border: 2px solid #fff; box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+}
+.tonearm-rod {
+    position: absolute; bottom: 30px; right: 27px; width: 6px; height: 170px;
+    background: linear-gradient(90deg, #e0e0e0, #ffffff, #9e9e9e); border-radius: 4px;
+}
+.tonearm-head {
+    position: absolute; top: 20px; right: 20px; width: 20px; height: 32px;
+    background: #222; border-radius: 4px; transform: rotate(-22deg); border: 1.5px solid #e0e0e0;
+}
+
+.btn {
+    background: rgba(255, 255, 255, 0.95);
+    color: #c2185b;
+    border: 1px solid #fff;
+    padding: 13px 28px;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    position: relative;
+    z-index: 20;
+}
+
+/* Слайд GTA */
+.gta-character-clean {
+    width: 250px;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 18px;
+    border: 3px solid rgba(255, 182, 193, 0.9);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.55);
+    margin-bottom: 14px;
+}
+.gta-loader-box {
+    width: 280px;
+    background: rgba(25, 10, 20, 0.78);
+    backdrop-filter: blur(8px);
+    padding: 10px 14px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 182, 193, 0.45);
+    text-align: left;
+}
+.gta-status {
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #ffb6c1;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+.gta-bar-bg {
+    width: 100%; height: 6px; background: rgba(255, 255, 255, 0.2); border-radius: 4px; overflow: hidden;
+}
+.gta-bar-fill {
+    height: 100%; width: 20%; background: linear-gradient(90deg, #ff758c, #ff85a2, #ffd1dc); transition: width 0.5s ease;
+}
+
+/* Квиз */
+.quiz-option {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.88);
+    border: 2px solid #fff;
+    padding: 14px 18px;
+    border-radius: 16px;
+    margin-bottom: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    color: #4a1525;
+}
+.gift-reveal {
+    display: none;
+    background: rgba(255, 255, 255, 0.94);
+    border: 2px solid #ff85a2;
+    padding: 22px 20px;
+    border-radius: 22px;
+    box-shadow: 0 10px 30px rgba(214, 51, 108, 0.22);
+}
+
+/* Стрелочки снизу */
+.bottom-arrows {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 18px;
+    z-index: 25;
+}
+.arrow-circle {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(6px);
+    border: 1.5px solid #fff; color: #4a1525; font-size: 20px; font-weight: 600;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* ОБНОВЛЕННАЯ ПАЛИТРА ФОНОВ ДЛЯ 7 ВИНИЛОВ */
+body.theme-rose {
+    background: radial-gradient(circle at top left, #ffe4ec, #ffb6c1 55%, #f48fb1 100%) !important;
+    color: #4a1525;
+}
+body.theme-lotus {
+    background: linear-gradient(135deg, #dcedc8 0%, #f8bbd0 50%, #c8e6c9 100%) !important;
+    color: #2e4a36;
+}
+body.theme-aqua {
+    background: radial-gradient(circle at top, #e0f7fa, #80deea 55%, #26c6da 100%) !important;
+    color: #004d40;
+}
+body.theme-grey {
+    background: radial-gradient(circle at top, #f5f5f5, #cfd8dc 55%, #90a4ae 100%) !important;
+    color: #263238;
+}
+body.theme-cyberpunk {
+    background: linear-gradient(135deg, #0d47a1 0%, #00acc1 50%, #1a237e 100%) !important;
+    color: #e0f7fa;
+}
+body.theme-lemonbaby {
+    background: radial-gradient(circle at top, #fffef0, #fff9c4 55%, #fff59d 100%) !important;
+    color: #5d532c;
+}
+body.theme-purple {
+    background: radial-gradient(circle at top, #2a0845, #4a148c 60%, #120024 100%) !important;
+    color: #f3e5f5;
+}
+
+/* ЦВЕТА САМИХ ПЛАСТИНОК */
+/* 1. Розовый винил */
+.vinyl-rose {
+    background: 
+        repeating-radial-gradient(rgba(74, 21, 37, 0.22) 0, rgba(74, 21, 37, 0.22) 2px, transparent 3px, transparent 5px),
+        radial-gradient(circle, #ffc1e3 0%, #f48fb1 55%, #ec407a 100%);
+}
+/* 2. Лотос (переливающийся зелёно-розовый) */
+.vinyl-lotus {
+    background: 
+        repeating-radial-gradient(rgba(46, 74, 54, 0.22) 0, rgba(46, 74, 54, 0.22) 2px, transparent 3px, transparent 5px),
+        conic-gradient(from 45deg, #a5d6a7, #f48fb1, #c5e1a5, #f8bbd0, #a5d6a7);
+}
+/* 3. Морской бриз / Лагуна */
+.vinyl-aqua {
+    background: 
+        repeating-radial-gradient(rgba(0, 77, 64, 0.3) 0, rgba(0, 77, 64, 0.3) 2px, transparent 3px, transparent 5px),
+        radial-gradient(circle, #b2ebf2 0%, #26c6da 50%, #00838f 100%);
+}
+/* 4. Стильный серый */
+.vinyl-grey {
+    background: 
+        repeating-radial-gradient(rgba(38, 50, 56, 0.28) 0, rgba(38, 50, 56, 0.28) 2px, transparent 3px, transparent 5px),
+        radial-gradient(circle, #eceff1 0%, #b0bec5 55%, #607d8b 100%);
+}
+/* 5. Cyberpunk (переливающийся сине-голубой) */
+.vinyl-cyberpunk {
+    background: 
+        repeating-radial-gradient(rgba(0, 229, 255, 0.2) 0, rgba(0, 229, 255, 0.2) 2px, transparent 3px, transparent 5px),
+        conic-gradient(from 120deg, #00e5ff, #2979ff, #00b0ff, #1565c0, #00e5ff);
+}
+/* 6. Lemon Baby (нежный пастельный лимонный) */
+.vinyl-lemonbaby {
+    background: 
+        repeating-radial-gradient(rgba(93, 83, 44, 0.18) 0, rgba(93, 83, 44, 0.18) 2px, transparent 3px, transparent 5px),
+        radial-gradient(circle, #fffff5 0%, #fff9c4 55%, #fff176 100%);
+}
+/* 7. Фиолетовый Purple Rain */
+.vinyl-purple {
+    background: 
+        repeating-radial-gradient(rgba(255, 255, 255, 0.15) 0, rgba(255, 255, 255, 0.15) 2px, transparent 3px, transparent 5px),
+        radial-gradient(circle, #7b1fa2 0%, #4a148c 55%, #1a0033 100%);
+}
+
+/* Для тёмных фонов (Cyberpunk и Purple Rain) делаем угловые цветы мягче */
+body.theme-purple .corner-decor,
+body.theme-cyberpunk .corner-decor {
+    mix-blend-mode: screen;
+    opacity: 0.7;
+}
+
+/* === ПИКСЕЛЬНАЯ ЗИМНЯЯ ИГРА (CELESTE STYLE) === */
+.game-card {
+    max-width: 820px !important;
+    width: 92vw;
+    padding: 16px 20px !important;
+    background: rgba(255, 255, 255, 0.9);
+}
+
+.game-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-weight: 700;
+    color: #2c3e50;
+    font-size: 15px;
+}
+
+.pixel-viewport {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 4px solid #2b3a67;
+    box-shadow: 0 12px 32px rgba(20, 30, 60, 0.35);
+    background: #141b38;
+}
+
+#winterCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+.pixel-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 54, 0.78);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    animation: fadeIn 0.4s ease;
+}
+
+.pixel-dialog {
+    background: #1d2b53;
+    border: 3px solid #7ec8e3;
+    border-radius: 16px;
+    padding: 24px 30px;
+    color: #fff;
+    text-align: center;
+    max-width: 400px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.pixel-dialog h3 {
+    color: #8be9fd;
+    margin-bottom: 10px;
+    font-size: 22px;
+}
+
+.pixel-dialog p {
+    color: #e2e8f0;
+    font-size: 16px;
+    line-height: 1.5;
+    margin-bottom: 18px;
+}
+
+.game-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-top: 12px;
+}
+
+.ctrl-group {
+    display: flex;
+    gap: 10px;
+}
+
+.game-hint-text {
+    font-size: 13px;
+    color: #64748b;
+    font-weight: 600;
+}
+
+.game-btn {
+    width: 62px;
+    height: 46px;
+    border-radius: 12px;
+    background: #f1f5f9;
+    border: 2px solid #cbd5e1;
+    color: #1e293b;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #cbd5e1;
+    user-select: none;
+    -webkit-user-select: none;
+    transition: transform 0.08s;
+}
+
+.game-btn:active {
+    transform: translateY(3px);
+    box-shadow: none;
+    background: #e2e8f0;
+}
+
+@media (max-width: 600px) {
+    .game-hint-text { display: none; }
+}
+
+/* === ПОЛНОЭКРАННЫЙ ПОРТАЛ В 2040 ГОД === */
+#cyberPortalSlide.active {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 100;
+    padding: 0;
+    margin: 0;
+}
+
+.cyber-fullscreen {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: #050714;
+    overflow: hidden;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+#cyberCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+/* Входящее пиксельное сообщение по центру */
+.cyber-intro-layer {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: radial-gradient(circle, rgba(13, 19, 48, 0.75) 0%, rgba(5, 7, 20, 0.95) 100%);
+    z-index: 10;
+}
+
+.pixel-msg-box {
+    max-width: 620px;
+    width: 100%;
+    background: rgba(10, 15, 38, 0.92);
+    border: 4px solid #00f3ff;
+    box-shadow: 0 0 0 4px #050714, 0 0 35px rgba(0, 243, 255, 0.35);
+    padding: 32px 28px;
+    text-align: center;
+    color: #e0f2fe;
+}
+
+.pixel-msg-tag {
+    color: #ff00ea;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 18px;
+    text-shadow: 0 0 8px rgba(255, 0, 234, 0.6);
+}
+
+.pixel-msg-text {
+    font-size: 19px;
+    line-height: 1.6;
+    color: #f0f9ff;
+    margin-bottom: 28px;
+}
+
+.pixel-msg-text strong {
+    color: #7ef9ff;
+}
+
+.pixel-warp-btn {
+    background: #00f3ff;
+    color: #050714;
+    border: 3px solid #ffffff;
+    box-shadow: 0 4px 0 #0284c7, 0 0 20px rgba(0, 243, 255, 0.5);
+    padding: 14px 28px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 17px;
+    font-weight: 900;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: transform 0.1s;
+}
+
+.pixel-warp-btn:hover {
+    background: #7ef9ff;
+    transform: translateY(-2px);
+}
+
+.pixel-warp-btn:active {
+    transform: translateY(2px);
+    box-shadow: none;
+}
+
+.pixel-warp-btn.small {
+    padding: 10px 20px;
+    font-size: 15px;
+}
+
+.pixel-warp-btn.finish {
+    background: #ff00ea;
+    color: #ffffff;
+    box-shadow: 0 4px 0 #9d174d, 0 0 20px rgba(255, 0, 234, 0.5);
+}
+
+/* HUD во время полёта сквозь звёзды */
+.cyber-warp-hud {
+    position: absolute;
+    top: 12%;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.warp-status {
+    color: #7ef9ff;
+    font-size: 15px;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+    text-shadow: 0 0 10px #00f3ff;
+}
+
+.warp-year {
+    font-size: 54px;
+    font-weight: 900;
+    color: #ffffff;
+    text-shadow: 0 0 15px #00f3ff, 0 0 30px #ff00ea;
+}
+
+/* Диалоговое окно персонажа в 2040 году */
+.cyber-dialogue-layer {
+    position: absolute;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 92%;
+    max-width: 780px;
+    z-index: 15;
+}
+
+.pixel-dialogue-box {
+    background: rgba(11, 16, 40, 0.94);
+    border: 4px solid #00f3ff;
+    box-shadow: 0 0 0 4px #050714, 0 0 30px rgba(0, 243, 255, 0.4);
+    padding: 22px 26px;
+    color: #ffffff;
+}
+
+.dialogue-speaker {
+    color: #ff00ea;
+    font-weight: 900;
+    font-size: 15px;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.dialogue-text {
+    font-size: 18px;
+    line-height: 1.55;
+    color: #e0f2fe;
+    min-height: 58px;
+    margin-bottom: 16px;
+}
+
+.dialogue-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+/* HUD бесконечного полёта по галактикам */
+.cyber-cruise-hud {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 20;
+}
+
+.cruise-hint {
+    position: absolute;
+    top: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(11, 16, 40, 0.72);
+    border: 1px solid rgba(0, 243, 255, 0.4);
+    color: #bae6fd;
+    padding: 8px 18px;
+    font-size: 13px;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+.cruise-exit-btn {
+    position: absolute;
+    bottom: 24px;
+    right: 24px;
+    pointer-events: auto;
+    background: rgba(11, 16, 40, 0.85) !important;
+    color: #7ef9ff !important;
+    border: 2px solid #00f3ff !important;
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.3) !important;
+}
+
+.cruise-exit-btn:hover {
+    background: #00f3ff !important;
+    color: #050714 !important;
+}
+
+
+/* МОРСКАЯ ТЕМА "ЛАГУНА": 4 УГЛА, ГОРИЗОНТАЛЬНАЯ РЫБКА, МЕДУЗЫ И ПИКСЕЛЬНЫЕ РЫБКИ */
+.lagoon-fx {
+    display: none;
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+}
+
+body.theme-aqua .lagoon-fx {
+    display: block;
+}
+
+body.theme-aqua .corner-decor {
+    display: none;
+}
+
+/* 4 декора по всем углам */
+.sea-decor {
+    display: none;
+    position: fixed;
+    width: 230px;
+    height: auto;
+    pointer-events: none;
+    z-index: 2;
+    mix-blend-mode: multiply;
+    animation: gentleSway 6s ease-in-out infinite alternate;
+}
+
+body.theme-aqua .sea-decor {
+    display: block;
+}
+
+.sea-tl { top: -20px; left: -25px; width: 210px; transform: rotate(25deg); }
+.sea-tr { top: -20px; right: -25px; width: 210px; transform: rotate(-25deg); }
+.sea-bl { bottom: -20px; left: -25px; transform: rotate(15deg); }
+.sea-br { bottom: -20px; right: -25px; transform: rotate(-15deg); }
+
+/* Большая рыбка-петушок: без переворотов, плавно парит и покачивается в воде */
+.swimming-fish {
+    display: none;
+    position: fixed;
+    width: 240px;
+    height: auto;
+    left: 11%;
+    top: 26%;
+    pointer-events: none;
+    z-index: 2;
+    mix-blend-mode: multiply; /* Убирает белый фон вокруг рыбки! */
+    animation: fishHover 6s ease-in-out infinite alternate;
+}
+
+body.theme-aqua .swimming-fish {
+    display: block;
+}
+
+@keyframes fishHover {
+    0%   { transform: translateY(0px) rotate(-3deg); }
+    50%  { transform: translateY(-16px) rotate(2deg); }
+    100% { transform: translateY(-28px) rotate(-2deg); }
+}
+
+/* Стайка парящих медуз (fish2): белый фон убран, плавно пульсируют вверх-вниз */
+.jellyfish {
+    display: none;
+    position: fixed;
+    height: auto;
+    pointer-events: none;
+    z-index: 2;
+    mix-blend-mode: multiply; /* Убирает белый фон вокруг медуз! */
+    animation: jellyFloat 7s ease-in-out infinite alternate;
+}
+
+body.theme-aqua .jellyfish {
+    display: block;
+}
+
+.jelly-1 { width: 170px; right: 13%; top: 44%; animation-duration: 6.5s; }
+.jelly-2 { width: 115px; right: 25%; top: 20%; animation-duration: 8s; animation-delay: -2s; opacity: 0.85; }
+.jelly-3 { width: 95px;  left: 22%;  top: 56%; animation-duration: 7.5s; animation-delay: -4s; opacity: 0.8; }
+
+@keyframes jellyFloat {
+    0%   { transform: translateY(0px) rotate(-4deg) scale(1); }
+    50%  { transform: translateY(-22px) rotate(3deg) scale(1.04); }
+    100% { transform: translateY(-42px) rotate(-2deg) scale(0.98); }
+}
+
+
+/* Стайка парящих медуз (fish2): плавно пульсируют вверх-вниз в толще воды */
+.jellyfish {
+    display: none;
+    position: fixed;
+    height: auto;
+    pointer-events: none;
+    z-index: 2;
+    mix-blend-mode: multiply;
+    animation: jellyFloat 7s ease-in-out infinite alternate;
+}
+
+body.theme-aqua .jellyfish {
+    display: block;
+}
+
+.jelly-1 { width: 170px; right: 14%; top: 46%; animation-duration: 6.5s; }
+.jelly-2 { width: 115px; right: 26%; top: 22%; animation-duration: 8s; animation-delay: -2s; opacity: 0.85; }
+.jelly-3 { width: 95px; left: 26%; top: 72%; animation-duration: 7.5s; animation-delay: -4s; opacity: 0.8; }
+
+
+@keyframes jellyFloat {
+    0%   { transform: translateY(0px) rotate(-4deg) scale(1); }
+    50%  { transform: translateY(-22px) rotate(3deg) scale(1.04); }
+    100% { transform: translateY(-42px) rotate(-2deg) scale(0.98); }
+}
+
+/* Пиксельные рыбки */
+.pixel-fish {
+    position: absolute;
+    pointer-events: none;
+}
+
+.pixel-fish.swim-right {
+    left: -50px;
+    animation: pixelRight linear infinite;
+}
+
+.pixel-fish.swim-left {
+    right: -50px;
+    transform: scaleX(-1);
+    animation: pixelLeft linear infinite;
+}
+
+@keyframes pixelRight {
+    0%   { left: -50px; transform: translateY(0px); }
+    50%  { transform: translateY(-10px); }
+    100% { left: 105vw; transform: translateY(0px); }
+}
+
+@keyframes pixelLeft {
+    0%   { right: -50px; transform: scaleX(-1) translateY(0px); }
+    50%  { transform: scaleX(-1) translateY(10px); }
+    100% { right: 105vw; transform: scaleX(-1) translateY(0px); }
+}
+
+/* Поднимающиеся пузырьки воздуха */
+.bubble {
+    position: absolute;
+    bottom: -40px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.2) 60%, rgba(255, 255, 255, 0.5));
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    animation: bubbleRise linear infinite;
+}
+
+@keyframes bubbleRise {
+    0% { transform: translateY(0) translateX(0); opacity: 0; }
+    20% { opacity: 0.8; }
+    80% { opacity: 0.7; }
+    100% { transform: translateY(-110vh) translateX(25px); opacity: 0; }
+}
+
+/* ТЕМА "ЛОТОС": ДЗЕН-КАМНИ, КАЛЛИГРАФИЯ И ПАРЯЩИЕ ЛЕПЕСТКИ */
+.lotus-fx {
+    display: none;
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+}
+
+body.theme-lotus .lotus-fx {
+    display: block;
+}
+
+/* Прячем стандартные розовые лилии на теме Лотос */
+body.theme-lotus .corner-decor {
+    display: none;
+}
+
+/* Общие правила для картинок темы Лотос */
+.lotus-decor {
+    display: none;
+    position: fixed;
+    height: auto;
+    pointer-events: none;
+    z-index: 2;
+    mix-blend-mode: multiply;
+}
+
+body.theme-lotus .lotus-decor {
+    display: block;
+}
+
+/* Верхние лотосы */
+.lotus-tl { top: -15px; left: -20px; width: 220px; animation: gentleSway 7s ease-in-out infinite alternate; }
+.lotus-tr { top: -15px; right: -20px; width: 220px; animation: gentleSway 8s ease-in-out infinite alternate-reverse; }
+
+/* Нижние углы: слева знак Ом, справа камни */
+.lotus-bl { bottom: 15px; left: 25px; width: 175px; opacity: 0.85; animation: gentleSway 7.5s ease-in-out infinite alternate; }
+.lotus-br { bottom: -10px; right: 15px; width: 205px; }
+
+/* Рука Будды справа на уровне винила */
+.lotus-hand {
+    right: -10px;
+    top: 34%;
+    width: 210px;
+    opacity: 0.88;
+    animation: gentleSway 6.5s ease-in-out infinite alternate;
+}
+/* Будда снизу слева, между знаком Ом и винилом */
+.lotus-buddha-bg {
+    left: 24% !important;
+    bottom: -5px !important;
+    top: auto !important;
+    transform: none !important;
+    width: 240px !important;
+    opacity: 0.65 !important;
+    z-index: 2 !important;
+}
+
+
+/* Чёткая и заметная китайская каллиграфия по бокам */
+.zen-calligraphy {
+    display: none;
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: 12px;
+    line-height: 1.9;
+    color: rgba(58, 74, 56, 0.78);
+    text-shadow: 0 0 12px rgba(255, 255, 255, 0.85);
+    pointer-events: none;
+    z-index: 2;
+    user-select: none;
+    animation: zenBreath 6s ease-in-out infinite alternate;
+}
+
+body.theme-lotus .zen-calligraphy {
+    display: block;
+}
+
+.zen-left { left: 14%; }
+.zen-right { right: 15%; }
+
+@keyframes zenBreath {
+    0%   { opacity: 0.72; transform: translateY(-50%) scale(0.99); }
+    100% { opacity: 0.92; transform: translateY(-52%) scale(1.01); }
+}
+
+/* Нежные парящие лепестки лотоса */
+.lotus-petal {
+    position: absolute;
+    top: -30px;
+    background: radial-gradient(circle at 30% 30%, #ffdde6, #f497b6);
+    border-radius: 50% 0 50% 50%;
+    opacity: 0.65;
+    animation: petalFall linear infinite;
+}
+
+@keyframes petalFall {
+    0%   { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+    15%  { opacity: 0.7; }
+    50%  { transform: translateY(50vh) translateX(35px) rotate(180deg); }
+    85%  { opacity: 0.6; }
+    100% { transform: translateY(108vh) translateX(-20px) rotate(360deg); opacity: 0; }
+}
+
+/* ТЕМА "СЕРЫЙ ВИНИЛ" (GREY): ГОТИКА И СНЕЖИНКИ */
+.grey-fx {
+    display: none;
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+}
+
+body.theme-grey .grey-fx {
+    display: block;
+}
+
+/* Прячем стандартные розовые лилии на серой теме */
+body.theme-grey .corner-decor {
+    display: none;
+}
+
+.grey-decor {
+    display: none;
+    position: fixed;
+    height: auto;
+    pointer-events: none;
+    z-index: 2;
+    mix-blend-mode: multiply; /* Убирает белый фон у картинок */
+}
+
+body.theme-grey .grey-decor {
+    display: block;
+}
+
+/* 4 угла экрана */
+.grey-tl { top: -15px; left: -15px; width: 220px; animation: gentleSway 7s ease-in-out infinite alternate; }
+.grey-bl { bottom: -10px; left: -10px; width: 230px; }
+/* Верхний правый элемент: чуть больше, опущен ниже и сдвинут правее */
+.grey-tr { 
+    top: 5px; 
+    right: -25px; 
+    width: 280px; 
+    animation: gentleSway 8s ease-in-out infinite alternate-reverse; 
+}
+
+/* Нижний правый замок: заметно увеличен и плотно посажен в угол */
+.grey-br { 
+    bottom: -15px; 
+    right: -15px; 
+    width: 420px; 
+}
+
+
+/* Акценты ближе к центру (например, силуэт замка снизу и ключ/луна сбоку) */
+.grey-castle {
+    left: 20%;
+    bottom: -10px;
+    width: 240px;
+    opacity: 0.55;
+}
+
+.grey-key {
+    right: 16%;
+    top: 32%;
+    width: 150px;
+    opacity: 0.75;
+    animation: gentleSway 6s ease-in-out infinite alternate;
+}
+
+/* Падающие снежинки */
+.snowflake {
+    position: absolute;
+    top: -30px;
+    color: #ffffff;
+    text-shadow: 0 0 8px rgba(180, 210, 235, 0.9);
+    user-select: none;
+    animation: snowFall linear infinite;
+}
+
+@keyframes snowFall {
+    0%   { transform: translateY(0) translateX(0) rotate(0deg); }
+    50%  { transform: translateY(50vh) translateX(25px) rotate(180deg); }
+    100% { transform: translateY(108vh) translateX(-15px) rotate(360deg); }
+}
+
+/* ТЕМА "КИБЕРПАНК": VAPORWAVE, СКАНЛАЙНЫ, РАМКИ И ГЛИТЧ-ПОМЕХИ */
+.cyber-fx, .cyber-grid-bg, .cyber-scanlines, .cyber-box, .cyber-tag, .cyber-eyes-frame {
+    display: none;
+    pointer-events: none;
+}
+
+body.theme-cyberpunk .cyber-fx,
+body.theme-cyberpunk .cyber-grid-bg,
+body.theme-cyberpunk .cyber-scanlines,
+body.theme-cyberpunk .cyber-box,
+body.theme-cyberpunk .cyber-tag,
+body.theme-cyberpunk .cyber-eyes-frame {
+    display: block;
+}
+
+/* Прячем стандартные розовые лилии на киберпанк-теме */
+body.theme-cyberpunk .corner-decor {
+    display: none;
+}
+
+/* Глубокий сине-фиолетовый неоновый градиент на фоне */
+body.theme-cyberpunk {
+    background: radial-gradient(circle at 50% 45%, #3b2d96 0%, #1d1457 55%, #0e0930 100%) !important;
+    color: #e0f7fa;
+}
+
+/* Тонкие горизонтальные полосы старого экрана (VHS scanlines) */
+.cyber-scanlines {
+    position: fixed;
+    inset: 0;
+    z-index: 3;
+    background: repeating-linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0) 0px,
+        rgba(255, 255, 255, 0) 3px,
+        rgba(0, 240, 255, 0.05) 4px
+    );
+    animation: scanlineShift 8s linear infinite;
+}
+
+@keyframes scanlineShift {
+    0%   { background-position: 0 0; }
+    100% { background-position: 0 100px; }
+}
+
+/* Мягкие неоновые блики по краям */
+.cyber-grid-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(0, 229, 255, 0.22), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(213, 0, 249, 0.25), transparent 45%);
+    animation: neonPulse 5s ease-in-out infinite alternate;
+}
+
+@keyframes neonPulse {
+    0%   { opacity: 0.7; }
+    100% { opacity: 1; }
+}
+
+/* Тонкие белые рамки с японскими иероглифами (как на референсе) */
+.cyber-box {
+    position: fixed;
+    z-index: 2;
+    padding: 12px 22px;
+    border: 1.5px solid rgba(255, 255, 255, 0.75);
+    box-shadow: 0 0 15px rgba(0, 229, 255, 0.45), inset 0 0 10px rgba(179, 136, 255, 0.3);
+    background: rgba(34, 22, 105, 0.35);
+    backdrop-filter: blur(2px);
+    font-family: "Noto Serif JP", "Yu Mincho", sans-serif;
+    font-size: 24px;
+    letter-spacing: 5px;
+    color: #ffffff;
+    text-shadow: 0 0 8px #00e5ff, 0 0 16px #aa00ff;
+}
+
+.cyber-tl { top: 38px; left: 42px; }
+.cyber-br { bottom: 38px; right: 42px; }
+
+/* Минималистичные системные пометки в других углах */
+.cyber-tag {
+    position: fixed;
+    z-index: 2;
+    font-family: "Courier New", monospace;
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: rgba(128, 240, 255, 0.8);
+    text-shadow: 0 0 6px rgba(0, 229, 255, 0.7);
+}
+
+.cyber-tr { top: 44px; right: 46px; }
+.cyber-bl { bottom: 14px; left: 46px; }
+
+
+/* Вытянутый горизонтальный фрейм с аниме-глазами в двойной белой рамке */
+.cyber-eyes-frame {
+    position: fixed;
+    right: 110px;
+    top: 24%;
+    width: 310px;
+    height: 78px;
+    z-index: 2;
+    border: 2px solid #ffffff;
+    box-shadow: -6px 6px 0px rgba(0, 229, 255, 0.55), 0 0 20px rgba(170, 0, 255, 0.6);
+    overflow: hidden;
+    animation: eyesGlitch 7s infinite;
+}
+
+.cyber-eyes-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: contrast(1.15) saturate(1.2);
+}
+
+/* Лёгкое VHS-дрожание фрейма с глазами раз в несколько секунд */
+@keyframes eyesGlitch {
+    0%, 92%, 100% { transform: translate(0, 0); }
+    94% { transform: translate(-4px, 1px); filter: hue-rotate(25deg); }
+    96% { transform: translate(4px, -1px); filter: hue-rotate(-25deg); }
+    98% { transform: translate(-2px, 0); }
+}
+
+/* Вспыхивающие полоски цифровых помех */
+.cyber-fx {
+    position: fixed;
+    inset: 0;
+    z-index: 3;
+}
+
+.cyber-glitch-bar {
+    position: absolute;
+    background: linear-gradient(90deg, transparent, rgba(0, 229, 255, 0.75), rgba(224, 64, 251, 0.85), transparent);
+    opacity: 0;
+    animation: barFlash infinite;
+}
+
+@keyframes barFlash {
+    0%, 88%, 100% { opacity: 0; transform: scaleX(0.8); }
+    90% { opacity: 0.85; transform: scaleX(1.1) translateX(10px); }
+    92% { opacity: 0.2; transform: scaleX(0.9) translateX(-8px); }
+    94% { opacity: 0.9; transform: scaleX(1.05); }
+}
+
+/* РЕТРО-ОКОШКИ С КАРТИНКАМИ ДЛЯ ТЕМЫ "КИБЕРПАНК" */
+.cyber-pic-win {
+    display: none;
+    position: fixed;
+    z-index: 2;
+    border: 2px solid #ffffff;
+    background: #120b3b;
+    box-shadow: -6px 6px 0px rgba(0, 229, 255, 0.55), 0 0 22px rgba(213, 0, 249, 0.55);
+    pointer-events: none;
+    overflow: hidden;
+    animation: eyesGlitch 9s infinite;
+}
+
+body.theme-cyberpunk .cyber-pic-win {
+    display: block;
+}
+
+/* Мини-шапка окошка в стиле 90-х */
+.cyber-pic-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 3px 8px;
+    background: linear-gradient(90deg, #00e5ff, #d500f9);
+    color: #0b0624;
+    font-family: "Courier New", monospace;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    border-bottom: 1.5px solid #ffffff;
+}
+
+.cyber-pic-win img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+
+
+/* Правое нижнее окошко с Шанхаем: поднимаем выше от рамки 2040 */
+.cyber-pic-right {
+    right: 42px;
+    left: auto;
+    bottom: 135px;
+    top: auto;
+    width: 275px;
+}
+
+/* Левое верхнее окошко с девушкой: поднимаем совсем чуть-чуть вверх (с 20% на 17%) */
+.cyber-pic-left {
+    left: 42px;
+    top: 17%;
+    width: 235px;
+}
+
+/* Левое нижнее окошко с сестрой: сдвигаем чуть правее, к пластинке, но без наложения */
+.cyber-pic-sister {
+    left: 14%;
+    right: auto;
+    bottom: 45px;
+    width: 330px;
+}
+
+/* НАЛОЖЕННЫЕ МИНИ-ОКОШКИ (ЭФФЕКТ МНОГОСЛОЙНОГО РАБОЧЕГО СТОЛА) */
+.cyber-mini-win {
+    display: none;
+    position: fixed;
+    z-index: 4; /* Ложится поверх основных фото-окошек! */
+    border: 1.5px solid #ffffff;
+    background: rgba(18, 11, 59, 0.88);
+    backdrop-filter: blur(6px);
+    box-shadow: -5px 5px 0px rgba(213, 0, 249, 0.65), 0 0 18px rgba(0, 229, 255, 0.55);
+    pointer-events: none;
+    font-family: "Courier New", monospace;
+}
+
+body.theme-cyberpunk .cyber-mini-win {
+    display: block;
+}
+
+.cyber-mini-body {
+    padding: 8px 12px;
+}
+
+.cyber-mini-txt {
+    font-size: 11px;
+    line-height: 1.4;
+    color: #e0f7fa;
+    text-shadow: 0 0 6px rgba(0, 229, 255, 0.8);
+}
+
+/* Позиция 1: заходит на правый край девушки и верхний край сестры */
+.cyber-overlap-1 {
+    left: 225px;
+    top: 36%;
+    width: 155px;
+    animation: miniFloat 5s ease-in-out infinite alternate;
+}
+
+/* Позиция 2: слегка перекрывает левый нижний край голограммы сестры */
+.cyber-overlap-2 {
+    left: 55px;
+    bottom: 68px;
+    width: 175px;
+    animation: miniFloat 6s ease-in-out infinite alternate-reverse;
+}
+
+/* Позиция 3: заходит на нижний левый край глаз и верхний край Шанхая */
+.cyber-overlap-3 {
+    right: 265px;
+    top: 33%;
+    width: 165px;
+    animation: miniFloat 5.5s ease-in-out infinite alternate;
+}
+
+@keyframes miniFloat {
+    0%   { transform: translateY(0px); }
+    100% { transform: translateY(-6px); }
+}
+
+/* Живой мини-эквалайзер */
+.cyber-eq {
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    height: 18px;
+    margin-bottom: 6px;
+}
+
+.cyber-eq span {
+    flex: 1;
+    background: linear-gradient(to top, #00e5ff, #e040fb);
+    animation: eqPulse 0.9s ease-in-out infinite alternate;
+}
+
+.cyber-eq span:nth-child(2) { animation-delay: 0.2s; }
+.cyber-eq span:nth-child(3) { animation-delay: 0.4s; }
+.cyber-eq span:nth-child(4) { animation-delay: 0.1s; }
+.cyber-eq span:nth-child(5) { animation-delay: 0.3s; }
+.cyber-eq span:nth-child(6) { animation-delay: 0.5s; }
+
+@keyframes eqPulse {
+    0%   { height: 25%; }
+    100% { height: 100%; }
+}
+
+/* Полоска загрузки в нижнем левом мини-окне */
+.cyber-mini-bar {
+    width: 100%;
+    height: 6px;
+    margin-top: 6px;
+    border: 1px solid #00e5ff;
+    padding: 1px;
+}
+
+.cyber-mini-fill {
+    height: 100%;
+    width: 80%;
+    background: linear-gradient(90deg, #00e5ff, #e040fb);
+    animation: barLoad 3s ease-in-out infinite alternate;
+}
+
+@keyframes barLoad {
+    0%   { width: 45%; }
+    100% { width: 96%; }
+}
+
+/* ТЕМА "ЖЁЛТЫЙ ВИНИЛ" (YELLOW / LEMONBABY) */
+.yellow-fx, .yellow-decor, .yellow-butterfly {
+    display: none;
+    pointer-events: none;
+}
+
+body.theme-yellow .yellow-fx,
+body.theme-yellow .yellow-decor,
+body.theme-yellow .yellow-butterfly,
+body.theme-lemonbaby .yellow-fx,
+body.theme-lemonbaby .yellow-decor,
+body.theme-lemonbaby .yellow-butterfly {
+    display: block;
+}
+
+/* Прячем стандартные розовые лилии */
+body.theme-yellow .corner-decor,
+body.theme-lemonbaby .corner-decor {
+    display: none;
+}
+
+/* Тёплый сливочно-солнечный фон */
+body.theme-yellow,
+body.theme-lemonbaby {
+    background: radial-gradient(circle at 75% 20%, #fff8d6 0%, #fcebb6 50%, #f5da8c 100%) !important;
+}
+
+
+/* Тёплый сливочно-солнечный фон */
+body.theme-yellow {
+    background: radial-gradient(circle at 75% 20%, #fff8d6 0%, #fcebb6 50%, #f5da8c 100%) !important;
+}
+
+/* Зеркальная мозаика внутри крутящейся пластинки */
+.yellow-vinyl-art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    opacity: 0.78;
+    mix-blend-mode: multiply; /* Делает золотые квадратики чёткими и сочными! */
+    pointer-events: none;
+    z-index: 2;
+}
+
+
+/* Общие правила для цветов и солнца (убирает белый фон) */
+.yellow-decor {
+    position: fixed;
+    height: auto;
+    z-index: 2;
+    mix-blend-mode: multiply;
+}
+
+/* Солнце в правом верхнем углу */
+.yellow-sun {
+    top: -15px;
+    right: -5px;
+    width: 340px;
+    animation: gentleSway 8s ease-in-out infinite alternate;
+}
+
+/* Цветы на фоне бумаги: в самом левом нижнем углу и крупные */
+.yellow-mid-left {
+    bottom: -10px;
+    left: -10px;
+    top: auto;
+    width: 280px;
+    opacity: 0.92;
+    z-index: 1;
+}
+
+/* Длинная золотая ветка: стоит посередине между цветами в углу и винилом */
+.yellow-branch {
+    bottom: -15px;
+    left: 20%;
+    width: 260px;
+    z-index: 3;
+    animation: gentleSway 7s ease-in-out infinite alternate;
+}
+
+/* Одиночные цветы по краям */
+.yellow-tl { top: -10px; left: -10px; width: 200px; animation: gentleSway 6.5s ease-in-out infinite alternate-reverse; }
+.yellow-br { bottom: -15px; right: -10px; width: 220px; animation: gentleSway 7.5s ease-in-out infinite alternate; }
+.yellow-mid-right { top: 44%; right: 20px; width: 155px; animation: gentleSway 6s ease-in-out infinite alternate; }
+
+/* Золотая бабочка на правом верхнем крае пластинки (~65 градусов по кругу) */
+.yellow-butterfly {
+    position: fixed;
+    left: calc(53% + 95px);
+    top: calc(45% - 145px);
+    width: 125px;
+    height: auto;
+    z-index: 5; /* Ложится поверх края винила! */
+    mix-blend-mode: multiply;
+    transform-origin: bottom left;
+    animation: butterflyFlap 3.2s ease-in-out infinite alternate;
+}
+
+@keyframes butterflyFlap {
+    0%   { transform: rotate(-12deg) scale(1); }
+    50%  { transform: rotate(-6deg) scale(0.95, 1.03); }
+    100% { transform: rotate(-15deg) scale(1); }
+}
+
+/* Парящие золотые пылинки света */
+.yellow-fx {
+    position: fixed;
+    inset: 0;
+    z-index: 3;
+}
+
+.sun-dust {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffffff 10%, #ffd54f 70%, transparent 100%);
+    box-shadow: 0 0 8px #ffca28;
+    animation: dustFloat ease-in-out infinite alternate;
+}
+
+@keyframes dustFloat {
+    0%   { transform: translateY(0px) scale(0.8); opacity: 0.3; }
+    100% { transform: translateY(-25px) scale(1.2); opacity: 0.9; }
+}
+
+/* ЧИСТЫЙ СОЛНЕЧНЫЙ ФОН С ПЫЛИНКАМИ ДЛЯ СЛАЙДА ИГРЫ "БЫЛО / НЕ БЫЛО" */
+body.theme-yellow-game {
+    background: radial-gradient(circle at 75% 20%, #fff8d6 0%, #fcebb6 50%, #f5da8c 100%) !important;
+}
+
+body.theme-yellow-game .corner-decor {
+    display: none;
+}
+
+body.theme-yellow-game .yellow-fx {
+    display: block;
+}
+
+/* КАРТИНКИ ОБЛАЧКА И ПЛАШЕК В BODY (БЕЛЫЙ ФОН РАСТВОРЯЕТСЯ НА 100%) */
+.ygame-ui-img {
+    display: none;
+    position: fixed;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+    z-index: 2;
+}
+
+body.theme-yellow-game .ygame-ui-img {
+    display: block;
+}
+
+/* Голубое облачко по центру сверху */
+.ygame-cloud-img {
+    left: 50%;
+    top: 41%;
+    transform: translate(-50%, -50%);
+    width: 410px;
+    height: auto;
+}
+
+/* Левая и правая кружевные плашки: опускаем ниже облачка, чтобы не перекрывали его */
+.ygame-btn-img-left {
+    left: calc(50% - 165px);
+    top: calc(50% + 125px);
+    transform: translate(-50%, -50%);
+    width: 290px;
+    height: auto;
+}
+
+.ygame-btn-img-right {
+    left: calc(50% + 165px);
+    top: calc(50% + 125px);
+    transform: translate(-50%, -50%);
+    width: 290px;
+    height: auto;
+}
+
+/* ТЕКСТ И КЛИКАБЕЛЬНЫЕ ЗОНЫ ВНУТРИ СЛАЙДА */
+.nhie-container {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+}
+
+.nhie-progress {
+    position: fixed;
+    left: 50%;
+    top: 15%;
+    transform: translateX(-50%);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #8d6e26;
+    background: rgba(255, 255, 255, 0.78);
+    padding: 6px 18px;
+    border-radius: 20px;
+    z-index: 5;
+}
+
+/* Текст вопроса: делаем чуть компактнее по ширине, чтобы не задевал края облачка */
+.nhie-cloud-box {
+    position: fixed;
+    left: 50%;
+    top: 39%;
+    transform: translate(-50%, -50%);
+    width: 255px;
+    text-align: center;
+    z-index: 5;
+}
+
+.nhie-question-text {
+    font-size: 16.5px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: #2c475c;
+}
+
+/* Текст и кликабельные кнопки строго внутри кружевных плашек */
+.nhie-buttons {
+    position: fixed;
+    left: 51%;
+    top: calc(50% + 95px); /* Опускаем ровно в середину кружевной полоски между бантиком и котиком! */
+    transform: translate(-50%, -50%);
+    display: flex;
+    gap: 40px;
+    z-index: 6;
+}
+
+.nhie-btn {
+    width: 290px;
+    height: 54px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease;
+}
+
+.nhie-btn:hover {
+    transform: scale(1.06);
+}
+
+.nhie-btn-label {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    color: #2c475c;
+}
+
+
+
+
+/* Всплывающая рамка-доказательство (Полароид) */
+.nhie-proof-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: rgba(65, 48, 12, 0.45);
+    backdrop-filter: blur(5px);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.nhie-proof-modal.active {
+    display: flex;
+    animation: popInProof 0.35s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+}
+
+@keyframes popInProof {
+    0%   { opacity: 0; transform: scale(0.75) rotate(-4deg); }
+    100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+.nhie-polaroid {
+    position: relative;
+    background: #fffdf5;
+    border: 3px solid #f7d560;
+    border-radius: 22px;
+    padding: 22px 22px 26px;
+    max-width: 390px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(92, 67, 16, 0.35), 0 0 0 8px rgba(255, 250, 224, 0.85);
+}
+
+/* Плашка реакции сверху ("Ага, попалась!" / "В точку!") */
+.nhie-proof-badge {
+    display: inline-block;
+    padding: 8px 18px;
+    border-radius: 16px;
+    font-size: 15px;
+    font-weight: 800;
+    margin-bottom: 14px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.nhie-proof-badge.is-caught {
+    background: #ffe082;
+    color: #6d3b00;
+    border: 2px dashed #f57f17;
+}
+
+.nhie-proof-badge.is-right {
+    background: #dcedc8;
+    color: #2e5a1c;
+    border: 2px solid #8bc34a;
+}
+
+/* Рамка для самой фотографии-доказательства */
+.nhie-photo-frame {
+    width: 100%;
+    height: 250px;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 2px solid #f3e09c;
+    background: #fdf6d8;
+    margin-bottom: 12px;
+}
+
+.nhie-photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.nhie-proof-caption {
+    font-size: 15px;
+    font-weight: 600;
+    color: #6b5218;
+    margin: 0 0 16px;
+}
+
+.nhie-next-btn {
+    background: linear-gradient(135deg, #ffd54f, #ffb300);
+    color: #4a3508;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 6px 15px rgba(255, 179, 0, 0.35);
+    transition: transform 0.2s ease;
+}
+
+.nhie-next-btn:hover {
+    transform: scale(1.05);
+}
+
+/* ДЕКОР ДЛЯ СЛАЙДА ИГРЫ "БЫЛО / НЕ БЫЛО" (THEME-YELLOW-GAME) */
+.ygame-decor {
+    display: none;
+    position: fixed;
+    pointer-events: none;
+    mix-blend-mode: multiply; /* Полностью растворяет белый фон! */
+    z-index: 2;
+}
+
+body.theme-yellow-game .ygame-decor {
+    display: block;
+}
+
+/* 1. Вертикальная гирлянда синих и жёлтых лилий по правому краю сверху донизу */
+.ygame-right-strip {
+    top: 0;
+    right: -10px;
+    height: 100vh;
+    width: auto;
+    object-fit: contain;
+    z-index: 1;
+}
+
+/* 2. Веточка жёлтых цветов в левом нижнем углу */
+.ygame-bl {
+    bottom: -15px;
+    left: -10px;
+    width: 290px;
+    height: auto;
+    animation: gentleSway 7s ease-in-out infinite alternate;
+}
+
+/* 3. Сияющая золотая звезда с орбитами справа над облачком */
+.ygame-star {
+    left: calc(50% + 145px);
+    top: 13%;
+    width: 135px;
+    height: auto;
+    z-index: 4;
+    animation: starTwinkle 4s ease-in-out infinite alternate;
+}
+
+@keyframes starTwinkle {
+    0%   { transform: scale(0.95) rotate(-4deg); opacity: 0.85; }
+    100% { transform: scale(1.06) rotate(4deg); opacity: 1; }
+}
+
+/* 4. Золотой узор в левом верхнем углу */
+.ygame-tl {
+    top: -10px;
+    left: -10px;
+    width: 210px;
+    height: auto;
+    opacity: 0.85;
+    animation: gentleSway 8s ease-in-out infinite alternate-reverse;
+}
+
+/* ФИНАЛЬНЫЙ СЛАЙД "PURPLE RAIN": СТЕКЛО С ДОЖДЁМ, 3D-ЦВЕТОК СПРАВА И ТИТРЫ */
+#purpleLilyCanvas, #rainGlassCanvas {
+    display: none;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* Растворяем чёрный фон WebGL-цветка, оставляя только светящиеся пурпурные лепестки */
+#purpleLilyCanvas {
+    z-index: 2;
+    mix-blend-mode: screen;
+}
+
+/* Капли дождя поверх всего экрана (не мешают кликать по винилу!) */
+#rainGlassCanvas {
+    z-index: 20;
+}
+
+body.theme-purple-rain #purpleLilyCanvas,
+body.theme-purple-rain #rainGlassCanvas {
+    display: block;
+}
+
+/* Прячем стандартные розовые лилии на финале */
+body.theme-purple-rain .corner-decor {
+    display: none;
+}
+
+/* Глубокий ночной фиолетово-пурпурный фон с эффектом мокрого стекла */
+body.theme-purple-rain {
+    background: radial-gradient(circle at 28% 50%, #3a1c5c 0%, #1d0d33 55%, #0c0517 100%) !important;
+    color: #f3e5f5;
+}
+
+/* Сдвигаем винил в левую сторону экрана */
+.purple-rain-slide .pr-vinyl-zone {
+    position: fixed;
+    left: 20%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+}
+
+/* Окно финальных титров: по центру, но смещено правее от винила */
+.pr-credits-window {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 390px;
+    max-width: 85vw;
+    height: 360px;
+    overflow: hidden;
+    z-index: 8;
+    /* Плавное растворение текста сверху и снизу */
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%);
+    pointer-events: none;
+}
+
+.pr-credits-roll {
+    text-align: center;
+    animation: creditsScroll 26s linear infinite;
+}
+
+.pr-credits-tag {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #ce93d8;
+    margin-bottom: 14px;
+    text-transform: uppercase;
+}
+
+.pr-credits-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #ffffff;
+    text-shadow: 0 0 15px rgba(213, 0, 249, 0.7);
+    margin-bottom: 24px;
+}
+
+.pr-credits-roll p {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #e1bee7;
+    margin-bottom: 26px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+
+.pr-credits-sign {
+    font-size: 18px;
+    font-weight: 700;
+    color: #f8bbd0;
+    margin-top: 30px;
+    text-shadow: 0 0 12px rgba(244, 143, 177, 0.8);
+}
+
+@keyframes creditsScroll {
+    0%   { transform: translateY(340px); }
+    100% { transform: translateY(-105%); }
+}
+
+.bottom-arrows {
+    position: fixed !important;
+    bottom: 10px !important;
+    left: 50% !important;
+    right: auto !important;
+    top: auto !important;
+    transform: translateX(-50%) !important;
+    z-index: 999 !important;
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    gap: 16px !important;
+}
+
+
+/* Останавливаем анимации всех скрытых тем, чтобы сайт летал без тормозов */
+body:not(.theme-aqua) .swimming-fish,
+body:not(.theme-aqua) .jellyfish,
+body:not(.theme-aqua) .bubble,
+body:not(.theme-aqua) .pixel-fish,
+body:not(.theme-lotus) .lotus-petal,
+body:not(.theme-grey) .snowflake,
+body:not(.theme-yellow) .sun-dust,
+body:not(.theme-lemonbaby) .sun-dust,
+body:not(.theme-yellow-game) .sun-dust {
+    animation-play-state: paused !important;
+}
+
+/* Убираем любые замедляющие transition и масштабирование внутри интерактива киберпанка */
+#cyberGameSlide,
+#cyberGameSlide *,
+.cyber-game-slide,
+.cyber-game-slide * {
+    transition: none !important;
+}
+
+/* На самом слайде интерактива отключаем тяжелые сканлайны и глитч-фильтры, оставляя чистый неон */
+body.theme-cyberpunk:has(.slide.active.cyber-game-slide) .cyber-scanlines,
+body.theme-cyberpunk:has(.slide.active#cyberGameSlide) .cyber-scanlines,
+body.theme-cyberpunk:has(.slide.active.cyber-game-slide) .cyber-fx,
+body.theme-cyberpunk:has(.slide.active#cyberGameSlide) .cyber-fx {
+    display: none !important;
+}
+
+/* Подгоняем мозаику строго внутрь чёрного канта пластинки */
+.vinyl-purple {
+    overflow: hidden !important;
+    position: relative !important;
+    border-radius: 50% !important;
+}
+
+.purple-vinyl-art {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 88% !important;
+    height: 92% !important;
+    object-fit: cover;
+    border-radius: 50%;
+    opacity: 0.85;
+    mix-blend-mode: overlay;
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* Вращение пластинки для любого из твоих классов */
+.vinyl-stage.is-playing .vinyl-disc,
+.vinyl-stage.active .vinyl-disc,
+.vinyl-stage.playing .vinyl-disc,
+.vinyl-disc.is-playing,
+.vinyl-disc.active,
+.vinyl-disc.playing,
+.vinyl-disc.spinning {
+    animation: spinVinyl 4s linear infinite !important;
+}
+
+@keyframes spinVinyl {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+
+
+/* Вращение пластинки при воспроизведении музыки */
+.vinyl-stage.playing .vinyl-disc,
+.vinyl-disc.playing,
+.vinyl-disc.spinning {
+    animation: spinVinyl 4s linear infinite !important;
+}
+
+@keyframes spinVinyl {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+
+
+/* КОНСТРУКТОР ПИКСЕЛЬНОГО ПЕРСОНАЖА (СЛАЙД 3) */
+.creator-card {
+    position: relative;
+    z-index: 10;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(8px);
+    border: 2px solid rgba(255, 255, 255, 0.95);
+    border-radius: 28px;
+    padding: 26px 32px;
+    max-width: 640px;
+    width: 92vw;
+    margin: 0 auto;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(88, 105, 86, 0.16);
+}
+
+.creator-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    color: #5c735a;
+    background: rgba(139, 168, 136, 0.18);
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+}
+
+.creator-title {
+    font-size: 26px;
+    font-weight: 800;
+    color: #364535;
+    margin: 0 0 6px;
+}
+
+.creator-subtitle {
+    font-size: 14px;
+    color: #5f6f5e;
+    margin: 0 0 20px;
+}
+
+.creator-workspace {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+/* Окошко с пиксельным персонажем */
+.creator-preview-box {
+    background: linear-gradient(180deg, #f0f5ef 0%, #e1ebe0 100%);
+    border: 2px dashed #9cb39a;
+    border-radius: 22px;
+    padding: 14px 18px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.creator-preview-hint {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: #748a73;
+    margin-top: 4px;
+    text-transform: uppercase;
+}
+
+/* Строки выбора цветов */
+.creator-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: left;
+}
+
+.control-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.control-label {
+    width: 78px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #3d4d3c;
+}
+
+.swatch-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.color-swatch {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 2.5px solid #ffffff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    padding: 0;
+}
+
+.color-swatch:hover {
+    transform: scale(1.18);
+}
+
+.color-swatch.active {
+    transform: scale(1.22);
+    box-shadow: 0 0 0 2.5px #4e6b4c, 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.creator-save-btn {
+    background: linear-gradient(135deg, #7ea17b, #597a56);
+    color: #ffffff;
+    border: none;
+    padding: 13px 32px;
+    border-radius: 26px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(89, 122, 86, 0.32);
+    transition: transform 0.2s ease;
+}
+
+.creator-save-btn:hover {
+    transform: translateY(-2px) scale(1.03);
+}
+
+/* Детализированный конструктор пиксельной девушки (розовая эстетика) */
+.creator-tag {
+    color: #b84a6f !important;
+    background: rgba(244, 143, 177, 0.22) !important;
+}
+
+.creator-preview-box {
+    background: linear-gradient(180deg, #fff5f8 0%, #ffe6ee 100%) !important;
+    border-color: #f48fb1 !important;
+    min-width: 175px;
+}
+
+.creator-save-btn {
+    background: linear-gradient(135deg, #f48fb1, #d85b86) !important;
+    box-shadow: 0 8px 20px rgba(216, 91, 134, 0.35) !important;
+}
+
+.style-toggle-group {
+    display: flex;
+    gap: 8px;
+}
+
+.style-btn {
+    padding: 6px 12px;
+    border-radius: 14px;
+    border: 1.5px solid #f48fb1;
+    background: #fff8fa;
+    color: #8c3b58;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.style-btn.active {
+    background: #f06292;
+    color: #ffffff;
+    border-color: #f06292;
+}
+
+
+/* Анимация живого персонажа в конструкторе */
+.hero-float {
+    display: inline-block;
+    animation: heroBob 2.4s ease-in-out infinite;
+}
+
+@keyframes heroBob {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-6px); }
+}
+
+/* Единый стиль текстур внутри пластинок (Лотос, Лагуна, Серый, Киберпанк) */
+.vinyl-disc {
+    overflow: hidden !important;
+    position: relative !important;
+    border-radius: 50% !important;
+}
+
+.custom-vinyl-art {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100% !important;
+    height: 110% !important;
+    object-fit: cover;
+    border-radius: 50%;
+    opacity: 0.82;
+    mix-blend-mode: overlay; /* Если текстура покажется светлой, поменяй overlay на soft-light или multiply */
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* Видео с бабочкой на всю пластинку без чёрного фона и зазоров */
+.custom-vinyl-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate3d(-50%, -50%, 0); /* Оставляем GPU-ускорение, чтобы не зависало! */
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover;
+    border-radius: 50%;
+    opacity: 0.95;
+    mix-blend-mode: screen; /* Растворяет чёрный фон видео, оставляя неоновую бабочку поверх винила! */
+    pointer-events: none;
+    z-index: 2;
+    will-change: transform;
+}
+
+
+/* Прячем только кошку и ангела ближе к центру во время зимней игры, оставляя угловые стикеры и снег */
+body.theme-grey:has(#winterGameSlide.active) .grey-castle,
+body.theme-grey:has(#winterGameSlide.active) .grey-key,
+body.theme-grey:has(.slide.active #winterCanvas) .grey-castle,
+body.theme-grey:has(.slide.active #winterCanvas) .grey-key,
+body.theme-grey:has(.slide.active canvas) .grey-castle,
+body.theme-grey:has(.slide.active canvas) .grey-key {
+    display: none !important;
+}
+
+
+/* Оптимизация космического портала: убираем фоновые фильтры и поднимаем кнопку поверх холста */
+body.theme-cyberpunk:has(#cyberPortalSlide.active) .cyber-grid-bg,
+body.theme-cyberpunk:has(#cyberPortalSlide.active) .cyber-scanlines,
+body.theme-cyberpunk:has(#cyberPortalSlide.active) .cyber-fx {
+    display: none !important;
+}
+
+#cyberPortalSlide .cyber-intro-layer,
+#cyberPortalSlide .cyber-dialogue-layer,
+#cyberPortalSlide .cyber-cruise-hud {
+    z-index: 50 !important;
+    pointer-events: auto !important;
+}
+
+#cyberPortalSlide .pixel-warp-btn {
+    cursor: pointer !important;
+    position: relative;
+    z-index: 60 !important;
+}
+
+
